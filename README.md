@@ -23,8 +23,8 @@ anyone without Leafen. `https://leafen.org/apps/` gives servers the fixed
 addresses they read, and sends each on to where the file is kept now (see
 [Where the files are](#where-the-files-are)).
 
-Leafen servers don't read `apps.json` itself. Each list release of this
-repository carries `catalog.json`, made from it and signed with Leafen's list
+Leafen servers don't read `apps.json` itself. This repository's release
+`catalog` carries `catalog.json`, made from it and signed with Leafen's list
 key, and servers read it at `https://leafen.org/apps/catalog.json`. A server
 checks the list's signature, then each package's SHA-256 and its signature
 before it installs anything from it.
@@ -129,7 +129,7 @@ pull request with what to change.
    its id and version are what its manifest says.
 2. Keep copies in this repository's releases, the files as they are: one
    release per app, tagged with its id, which never becomes the latest
-   release (that one carries `catalog.json`). A version adds its files to it
+   release (that is `catalog`, which carries `catalog.json`). A version adds its files to it
    and replaces none: `<slug>-<version>.zip` (`.leafenapp` for one of
    Leafen's page plugins),
    and its screenshots as `<version>-mobile-1.png`, `<version>-desktop-1.png` ….
@@ -145,9 +145,18 @@ pull request with what to change.
    `leafen app publish <file> --package-url https://leafen.org/apps/packages/<id>/<file> --screenshots <folder> --screenshots-url https://leafen.org/apps/screenshots/<id>/<version> --listed`.
    The entry's `package.sha256` and `size`, and each screenshot's `sha256`,
    are the copies', which are the same files as the app's release.
-4. Make and sign `catalog.json` (`leafen app catalog`), release it as the
-   latest release with `catalog.json.sig`, and make the table below again
-   from it (`node scripts/apps-table.mjs catalog.json README.md`).
+4. Make and sign `catalog.json` (`leafen app catalog`), put it and
+   `catalog.json.sig` in the release `catalog` in place of the two there,
+   the index first and its signature right after, and make the table below
+   again from it (`node scripts/apps-table.mjs catalog.json README.md`):
+
+   ```bash
+   gh release upload catalog --repo leafen-org/apps --clobber catalog.json catalog.json.sig
+   ```
+   A server reads the index, then its signature. One that reads them between
+   the two replacements, or while one is briefly gone, finds a signature that
+   doesn't hold: it takes nothing from that read, keeps the list it read
+   last, and reads again at its next upkeep, within the hour.
 
 ## Where the files are
 
@@ -158,16 +167,17 @@ the list or any server:
 
 | Address on leafen.org | Sent on to |
 |---|---|
-| `/apps/catalog.json`, `/apps/catalog.json.sig` | `https://github.com/leafen-org/apps/releases/latest/download/catalog.json` (`.sig`) |
+| `/apps/catalog.json`, `/apps/catalog.json.sig` | `https://github.com/leafen-org/apps/releases/download/catalog/catalog.json` (`.sig`) |
 | `/apps/packages/*/*` | `https://github.com/leafen-org/apps/releases/download/${1}/${2}` |
 | `/apps/screenshots/*/*/*` | `https://github.com/leafen-org/apps/releases/download/${1}/${2}-${3}` |
 
-A server follows at most three redirects, each to an https address, and
+A server follows at most two redirects, each to an https address, and
 checks what arrives the same way after them: its size against its limit as
 it downloads, going on from where a cut download stopped, then its SHA-256
-against the entry. The way from leafen.org to a file takes two (GitHub's
+against the entry. The way from leafen.org to a file takes both (GitHub's
 download address sends on to its file host), so each rule sends straight to
-GitHub, never through another redirect of leafen.org's.
+a release's own download address: never to `releases/latest/`, which GitHub
+sends on once more, nor through another redirect of leafen.org's.
 
 ## Removing an app
 
