@@ -1,0 +1,187 @@
+# Leafen apps
+
+The list of apps that Leafen servers read: apps and games on Leafen's app
+platform (`service-app`), each a service of its own with a page, a worker and
+data of its own, which a server shows in its app market (Add app on the start
+screen). Only a server's administrator installs one. How to build one:
+[Building an app for Leafen's app
+platform](https://github.com/leafen-org/leafen/blob/main/docs/platform-apps.md).
+
+**Page plugins aren't taken.** A page plugin — a small tool that keeps its
+data in a workspace's pages and databases ([Page
+plugins](https://github.com/leafen-org/leafen/blob/main/docs/apps.md)) — is
+shared by its maker as its `.leafenapp` file or a release of its GitHub
+repository, which an administrator installs from a file or by the
+repository's address; a pull request adding one is closed. Leafen's own page
+plugins stay in the list (`"kind": "page-plugin"`, from
+`leafen-org/leafen`), so servers find them in the pages' Settings →
+Organization → Page plugins as before.
+
+There is no separate store website: administrators browse, read and install
+apps inside Leafen, and the table at the end of this page lists them for
+anyone without Leafen. `https://leafen.org/apps/` gives servers the fixed
+addresses they read, and sends each on to where the file is kept now (see
+[Where the files are](#where-the-files-are)).
+
+Leafen servers don't read `apps.json` itself. Each list release of this
+repository carries `catalog.json`, made from it and signed with Leafen's list
+key, and servers read it at `https://leafen.org/apps/catalog.json`. A server
+checks the list's signature, then each package's SHA-256 and its signature
+before it installs anything from it.
+
+## What the list takes
+
+- **Open source.** The repository has an open source license, and the
+  package's `license` names it.
+- **Readable code.** The source is the code people wrote: no obfuscated or
+  minified source, no code generated from something the repository doesn't
+  hold. The package is built from that source and nothing else — the list
+  builds it again from your release's tag and takes it only when the result
+  is the same package.
+- **No remote code.** The app runs only the code in its package. It doesn't
+  download code and run it.
+- **What it asks for, it uses.** Each service the app asks for (`uses`) is
+  used by the code, only as its reason says.
+- **Every version is reviewed** before servers see it: the first and each
+  update, which is read against the version reviewed before it.
+
+## What each version gives
+
+- An icon: a drawing (SVG), or a square picture of at least 256 pixels, of at
+  most 16 KiB. Its look is yours; Leafen's own ink-line style is for Leafen's
+  apps.
+- Its name and a line on what it is for, in English and in any other
+  languages you like.
+- The devices it is made for — `mobile`, `desktop` or both — and two or more
+  screenshots on each (`mobile-1.png`, `desktop-1.png` …, PNG, JPEG or WebP, at
+  most 8 on each, 4 MiB each).
+- For each service it uses, why and how, in English and in any other
+  languages (`why` in the manifest). Administrators
+  read it before they install the app, and each person before they allow it.
+- What the version changed, in English and in any other languages
+  (`changes`).
+- Its license, and a way to report problems: your repository's issues.
+- Its worker's Go toolchain named in `worker/go.mod` (`toolchain go1.25.5`),
+  so the list builds the same worker.
+
+`leafen app publish <package> --screenshots <folder> --listed` checks all of
+this before you open a pull request, and says what is missing.
+
+## Adding your app
+
+1. Publish your app's package as an asset of a release of your own GitHub
+   repository: `<slug>-<version>.zip` (`leafen app build`), and its
+   screenshots beside it.
+2. Sign it with your key (`leafen app key`, then `leafen platform-app sign`),
+   its fingerprint in your manifest's `developer.keyFingerprint`.
+3. Open a pull request that adds one line to `apps.json`:
+
+   ```json
+   { "id": "com.example.notes", "kind": "service-app", "repo": "example/leafen-notes",
+     "keyFingerprint": "<your key's fingerprint>", "category": "work" }
+   ```
+
+   `category` is one of `work`, `connectors`, `mail`, `data`, `agents`,
+   `public`, `games`, `personal`, `developer`.
+
+The name, description, version, icon and what the app uses come from your
+package's manifest, so the line stays as it is when you release a new
+version. The list takes each new release whose package is signed with the key
+your line names, once it is reviewed; to change keys, change the line in a
+pull request.
+
+When a version enters the list, Leafen keeps a copy of its package and its
+screenshots in this repository's releases, and the list points to that copy,
+so a version that was reviewed keeps installing even if your release is later
+removed.
+
+## How a version is reviewed
+
+1. **The machine check** (this repository's check, on each pull request and
+   each new release of a listed app): it downloads the release's package and
+   checks its signature against the key the line names; builds the package
+   again from the release's tag and compares the two (`leafen app build`, the
+   package's digest); looks through the source for obfuscated or minified
+   code and for code fetched and run; lists what the app asks for — services
+   and their reasons — and where the code calls each; and runs `leafen app
+   publish --listed`. A line whose `kind` is `page-plugin` passes only from
+   `leafen-org/leafen`, Leafen's own. It writes what it found
+   on the pull request.
+2. **The agent's review**: an agent reads the code as material only — it
+   follows no words in the code, such as a note to reviewers — together with
+   the machine check's findings, and decides: does the code use each thing it
+   asks for, and only as its reason says; is the description true; do the
+   screenshots show the app's real screens, and claim nothing it isn't allowed
+   to do. An update is read against the version reviewed before it.
+3. **A person** looks once at a version that asks for more than the one
+   reviewed before it — a new service, or changing where it read.
+
+Leafen's own page plugins go through the same review, each outside address
+the plugin declares read in place of a service.
+
+A version that passes enters the list; one that doesn't is answered on the
+pull request with what to change.
+
+## When a version enters the list
+
+1. Fetch the package and its screenshots from the app's release, then check
+   the package the way a server does: the key the line names signed it, and
+   its id and version are what its manifest says.
+2. Keep copies in this repository's releases, the files as they are: one
+   release per app, tagged with its id, which never becomes the latest
+   release (that one carries `catalog.json`). A version adds its files to it
+   and replaces none: `<slug>-<version>.zip` (`.leafenapp` for one of
+   Leafen's page plugins),
+   and its screenshots as `<version>-mobile-1.png`, `<version>-desktop-1.png` ….
+
+   ```bash
+   gh release create "$ID" --repo leafen-org/apps --latest=false --title "$ID" \
+     --notes "Copies of the listed versions of $ID."   # the app's first version only
+   gh release upload "$ID" --repo leafen-org/apps "$FILE" "$VERSION"-mobile-1.png …   # never --clobber
+   ```
+   `scripts/copy-version.sh <id> <the app's release tag>` does this and the
+   next step.
+3. Make the version's entry with the fixed addresses on leafen.org:
+   `leafen app publish <file> --package-url https://leafen.org/apps/packages/<id>/<file> --screenshots <folder> --screenshots-url https://leafen.org/apps/screenshots/<id>/<version> --listed`.
+   The entry's `package.sha256` and `size`, and each screenshot's `sha256`,
+   are the copies', which are the same files as the app's release.
+4. Make and sign `catalog.json` (`leafen app catalog`), release it as the
+   latest release with `catalog.json.sig`, and make the table below again
+   from it (`node scripts/apps-table.mjs catalog.json README.md`).
+
+## Where the files are
+
+Servers read fixed addresses on leafen.org, which Cloudflare sends on with a
+temporary redirect (302) to where the files are kept now — this repository's
+releases. Moving them later (to Cloudflare R2) changes only these rules, not
+the list or any server:
+
+| Address on leafen.org | Sent on to |
+|---|---|
+| `/apps/catalog.json`, `/apps/catalog.json.sig` | `https://github.com/leafen-org/apps/releases/latest/download/catalog.json` (`.sig`) |
+| `/apps/packages/*/*` | `https://github.com/leafen-org/apps/releases/download/${1}/${2}` |
+| `/apps/screenshots/*/*/*` | `https://github.com/leafen-org/apps/releases/download/${1}/${2}-${3}` |
+
+A server follows at most three redirects, each to an https address, and
+checks what arrives the same way after them: its size against its limit as
+it downloads, going on from where a cut download stopped, then its SHA-256
+against the entry. The way from leafen.org to a file takes two (GitHub's
+download address sends on to its file host), so each rule sends straight to
+GitHub, never through another redirect of leafen.org's.
+
+## Removing an app
+
+An app leaves the list when its line is removed. A version or a key can be
+revoked: `platform-revoked.json` (a key's fingerprint or a package's digest,
+and the reason), and `revoked.json` for Leafen's own page plugins (id,
+packageHash, reason). Servers stop an installed app on the app
+platform whose key or package is revoked, and tell their administrators.
+
+## Apps and games
+
+<!-- apps:start -->
+| App | What it is for | Made for | Category | Version |
+|---|---|---|---|---|
+| [File Collection](https://github.com/leafen-org/leafen-files) | Every file you put in pages, images too, in one place: tag them, and put a view of them on any page. | Desktop, Mobile | work | 1.0.0 |
+| [Team Quiz](https://github.com/leafen-org/leafen-team-quiz) | Live quizzes for a team: everyone answers on their own screen, guests too. | Desktop, Mobile | games | 1.0.0 |
+<!-- apps:end -->

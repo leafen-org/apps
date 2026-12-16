@@ -1,0 +1,20 @@
+[
+  { "id": "app.leafen.approvals", "kind": "page-plugin", "repo": "leafen-org/leafen",
+    "keyFingerprint": "4eb1bf49a024360557ce198805d3eeaffa43452a4e0b35f0eed559b17a0f8556", "category": "work" },
+  { "id": "app.leafen.briefing", "kind": "page-plugin", "repo": "leafen-org/leafen",
+    "keyFingerprint": "4eb1bf49a024360557ce198805d3eeaffa43452a4e0b35f0eed559b17a0f8556", "category": "personal" },
+  { "id": "app.leafen.mail", "kind": "page-plugin", "repo": "leafen-org/leafen",
+    "keyFingerprint": "4eb1bf49a024360557ce198805d3eeaffa43452a4e0b35f0eed559b17a0f8556", "category": "mail" },
+  { "id": "app.leafen.officeeditor", "kind": "page-plugin", "repo": "leafen-org/leafen",
+    "keyFingerprint": "4eb1bf49a024360557ce198805d3eeaffa43452a4e0b35f0eed559b17a0f8556", "category": "work" },
+  { "id": "app.leafen.team-quiz", "kind": "service-app", "repo": "leafen-org/leafen-team-quiz",
+    "keyFingerprint": "4eb1bf49a024360557ce198805d3eeaffa43452a4e0b35f0eed559b17a0f8556", "category": "games" },
+  { "id": "app.leafen.files", "kind": "service-app", "repo": "leafen-org/leafen-files",
+    "keyFingerprint": "4eb1bf49a024360557ce198805d3eeaffa43452a4e0b35f0eed559b17a0f8556", "category": "work" },
+  { "id": "app.leafen.teamquiz", "kind": "page-plugin", "repo": "leafen-org/leafen",
+    "keyFingerprint": "4eb1bf49a024360557ce198805d3eeaffa43452a4e0b35f0eed559b17a0f8556", "category": "games" },
+  { "id": "app.leafen.vault", "kind": "page-plugin", "repo": "leafen-org/leafen",
+    "keyFingerprint": "4eb1bf49a024360557ce198805d3eeaffa43452a4e0b35f0eed559b17a0f8556", "category": "personal" },
+  { "id": "app.leafen.webdav", "kind": "page-plugin", "repo": "leafen-org/leafen",
+    "keyFingerprint": "4eb1bf49a024360557ce198805d3eeaffa43452a4e0b35f0eed559b17a0f8556", "category": "work" }
+]

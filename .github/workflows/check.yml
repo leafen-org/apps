@@ -1,0 +1,43 @@
+# The machine check on each pull request to apps.json (draft — not run on GitHub yet).
+# The agent's review (REVIEW.md) reads check.json; a person looks once where a
+# version asks for more than the one reviewed before it.
+name: check
+on:
+  pull_request:
+    paths: [apps.json]
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-go@v5
+        with: { go-version: stable }
+      - name: Leafen
+        run: |
+          gh release download --repo leafen-org/leafen --pattern 'leafen-linux-amd64.tar.gz' --dir /tmp/leafen
+          tar -xzf /tmp/leafen/leafen-linux-amd64.tar.gz -C /usr/local/bin leafen
+        env: { GH_TOKEN: "${{ github.token }}" }
+      - name: Each line added or changed
+        run: |
+          git fetch --depth 1 origin "${{ github.base_ref }}"
+          node -e '
+            const before = JSON.parse(require("child_process").execSync("git show FETCH_HEAD:apps.json"))
+            const after = require("./apps.json")
+            const was = Object.fromEntries(before.map((line) => [line.id, JSON.stringify(line)]))
+            for (const line of after) if (was[line.id] !== JSON.stringify(line)) console.log(line.id, line.repo)
+          ' > changed.txt
+          while read -r id repo; do
+            tag=$(gh release view --repo "$repo" --json tagName -q .tagName)
+            scripts/check-version.sh "$id" "$tag" > "check-$id.json"
+          done < changed.txt
+        env: { GH_TOKEN: "${{ github.token }}" }
+      - name: Findings on the pull request
+        run: |
+          { echo '### Machine check'; for f in check-*.json; do echo; echo "\`$f\`"; echo '```json'; cat "$f"; echo '```'; done; } > comment.md
+          gh pr comment "${{ github.event.pull_request.number }}" --body-file comment.md
+        env: { GH_TOKEN: "${{ github.token }}" }
