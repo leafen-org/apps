@@ -192,6 +192,5 @@ platform whose key or package is revoked, and tell their administrators.
 <!-- apps:start -->
 | App | What it is for | Made for | Category | Version |
 |---|---|---|---|---|
-| [File Collection](https://github.com/leafen-org/leafen-files) | Every file you put in pages, images too, in one place: tag them, and put a view of them on any page. | Desktop, Mobile | work | 1.0.0 |
 | [Team Quiz](https://github.com/leafen-org/leafen-team-quiz) | Live quizzes for a team: everyone answers on their own screen, guests too. | Desktop, Mobile | games | 1.0.0 |
 <!-- apps:end -->
