@@ -43,6 +43,8 @@ set -- --repo "$REPO"
 [ "$KIND" != service-app ] || set -- "$@" --category "$CATEGORY"
 [ "$EXAMPLE" != example ] || set -- "$@" --example
 [ "$MIN" = - ] || set -- "$@" --min-leafen "$MIN"
-leafen app publish "$PACKAGE" -o catalog "$@" --screenshots "$WORK/shots" --listed \
+# The list's review fields (--listed) are an app's on the platform; Leafen's own page plugins go without them.
+[ "$KIND" != service-app ] || set -- "$@" --listed
+leafen app publish "$PACKAGE" -o catalog "$@" --screenshots "$WORK/shots" \
   --package-url "https://leafen.org/apps/packages/$ID/$FILE" \
   --screenshots-url "https://leafen.org/apps/screenshots/$ID/$VERSION"
