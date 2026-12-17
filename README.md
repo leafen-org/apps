@@ -82,7 +82,10 @@ this before you open a pull request, and says what is missing.
    ```
 
    `category` is one of `work`, `connectors`, `mail`, `data`, `agents`,
-   `public`, `games`, `personal`, `developer`.
+   `public`, `games`, `personal`, `developer`. A line may also name
+   `"minLeafen"`, the oldest Leafen your app installs on; Leafen's own
+   sample apps carry `"example": true`, which marks them as samples beside
+   their names.
 
 The name, description, version, icon and what the app uses come from your
 package's manifest, so the line stays as it is when you release a new
