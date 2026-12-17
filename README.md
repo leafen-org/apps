@@ -195,5 +195,6 @@ platform whose key or package is revoked, and tell their administrators.
 <!-- apps:start -->
 | App | What it is for | Made for | Category | Version |
 |---|---|---|---|---|
-| [Team Quiz](https://github.com/leafen-org/leafen-team-quiz) | Live quizzes for a team: everyone answers on their own screen, guests too. | Desktop, Mobile | games | 1.0.0 |
+| [Snake](https://github.com/leafen-org/leafen-snake) | A snake game everyone in a room plays on one board, live. | Desktop, Mobile | games | 1.0.0 |
+| [Team Quiz](https://github.com/leafen-org/leafen-team-quiz) | Live quizzes for a team: everyone answers on their own screen, guests too. | Desktop, Mobile | work | 1.1.0 |
 <!-- apps:end -->
