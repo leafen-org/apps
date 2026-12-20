@@ -1,5 +1,5 @@
 #!/bin/sh
-# The machine check of one listed app's version (draft — not run on GitHub yet).
+# The machine check of one listed app's version.
 # usage: scripts/check-version.sh <app id> <release tag>   → check.json
 # Needs: leafen (the newest release), git, the Go toolchain the worker's go.mod names.
 set -eu
@@ -19,7 +19,7 @@ gh release download "$TAG" --repo "$REPO" --dir "$WORK/shots" --pattern 'mobile-
 git clone --quiet --depth 1 --branch "$TAG" "https://github.com/$REPO" "$WORK/source"
 PACKAGE=$(ls "$WORK"/release/*.zip "$WORK"/release/*.leafenapp 2>/dev/null | head -1)
 # 2. Built again from the source: the same files as the release's package, its signature aside.
-mkdir -p "$WORK/rebuilt" && (cd "$WORK/rebuilt" && leafen app build "$WORK/source")
+mkdir -p "$WORK/rebuilt" && (cd "$WORK/rebuilt" && leafen app build "$WORK/source" >&2)
 REBUILT=$(ls "$WORK"/rebuilt/*.zip "$WORK"/rebuilt/*.leafenapp 2>/dev/null | head -1)
 unzip -q "$PACKAGE" -d "$WORK/released" && unzip -q "$REBUILT" -d "$WORK/built"
 rm -f "$WORK/released/signature.json" "$WORK/built/signature.json"
