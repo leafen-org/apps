@@ -7,6 +7,17 @@ screen). Only a server's administrator installs one. How to build one:
 [Building an app for Leafen's app
 platform](https://github.com/leafen-org/leafen/blob/main/docs/platform-apps.md).
 
+**Everything goes through a pull request that changes `apps.json` — not an
+issue, and not a release by itself:**
+
+- **A new app:** a pull request that adds its line, naming the release to list
+  in `tag` ([Adding your app](#adding-your-app)).
+- **A new version of an app already listed:** a pull request that changes that
+  line's `tag` to the new release's tag, and nothing else
+  ([A new version](#a-new-version)). Making a release in your repository
+  doesn't reach any server until that pull request is merged.
+- **A new key or category:** a pull request that changes the line.
+
 **Page plugins aren't taken.** A page plugin — a small tool that keeps its
 data in a workspace's pages and databases ([Page
 plugins](https://github.com/leafen-org/leafen/blob/main/docs/apps.md)) — is
@@ -107,7 +118,14 @@ package's manifest.
 
 Every version enters the list through a pull request; none enters by itself.
 Release it as before, then open a pull request that changes your line's `tag`
-to the new release's tag. The machine check builds that release and lists the
+to the new release's tag — that one value:
+
+```diff
+-  { "id": "com.example.notes", …, "category": "work", "tag": "v1.0.0" },
++  { "id": "com.example.notes", …, "category": "work", "tag": "v1.1.0" },
+```
+
+The pull request is the whole request: no issue is needed. The machine check builds that release and lists the
 files changed since the tag the line named before; the agent reads the update
 against the version reviewed before it, and a person looks too when it asks
 for more. Until it is merged, servers keep the version reviewed last, however
