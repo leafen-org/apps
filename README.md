@@ -221,4 +221,5 @@ platform whose key or package is revoked, and tell their administrators.
 | [Aervoltis](https://github.com/melodysdreamj/leafen-aervoltis) | Choose a fighter and defend ten skies alone or with friends. | Desktop, Mobile | games | 2.0.1 |
 | [Snake](https://github.com/leafen-org/leafen-snake) | A snake game everyone in a room plays on one board, live. | Desktop, Mobile | games | 1.0.0 |
 | [Team Quiz](https://github.com/leafen-org/leafen-team-quiz) | Live quizzes for a team: everyone answers on their own screen, guests too. | Desktop, Mobile | work | 1.1.0 |
+| [VECTRAIL](https://github.com/melodysdreamj/vectrail) | Race through neon streets, tropical islands and outer space. Play alone or with up to four drivers. | Desktop, Mobile | games | 1.0.1 |
 <!-- apps:end -->
