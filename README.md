@@ -31,8 +31,18 @@ before it installs anything from it.
 
 ## What the list takes
 
-- **Open source.** The repository has an open source license, and the
-  package's `license` names it.
+- **Source available.** The app's source is in a public repository anyone
+  can read, under any license you choose: an open source license, or your
+  own, commercial or not. The reason is the review: an agent reads every
+  version's code, so the code has to be there to read. The package's
+  `license` names the license (an SPDX expression such as `MIT`, or
+  `LicenseRef-<name>` for a license of your own), and administrators see it
+  before they install the app.
+- **Leafen may build and copy it.** By asking for a line in the list, you let
+  Leafen build your app from its source to review it, keep a copy of each
+  listed version's package and screenshots in this repository's releases,
+  and serve those copies to Leafen servers. An open source license already
+  allows this.
 - **Readable code.** The source is the code people wrote: no obfuscated or
   minified source, no code generated from something the repository doesn't
   hold. The package is built from that source and nothing else — the list
@@ -60,7 +70,8 @@ before it installs anything from it.
   read it before they install the app, and each person before they allow it.
 - What the version changed, in English and in any other languages
   (`changes`).
-- Its license, and a way to report problems: your repository's issues.
+- Its license (any license, the source public), and a way to report
+  problems: your repository's issues.
 - Its worker's Go toolchain named in `worker/go.mod` (`toolchain go1.25.5`),
   so the list builds the same worker.
 
