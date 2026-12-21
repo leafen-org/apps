@@ -89,8 +89,10 @@ this before you open a pull request, and says what is missing.
 
    ```json
    { "id": "com.example.notes", "kind": "service-app", "repo": "example/leafen-notes",
-     "keyFingerprint": "<your key's fingerprint>", "category": "work" }
+     "keyFingerprint": "<your key's fingerprint>", "category": "work", "tag": "v1.0.0" }
    ```
+
+   `tag` is the release to list: the one your package and screenshots are in.
 
    `category` is one of `work`, `connectors`, `mail`, `data`, `agents`,
    `public`, `games`, `personal`, `developer`. A line may also name
@@ -99,10 +101,19 @@ this before you open a pull request, and says what is missing.
    their names.
 
 The name, description, version, icon and what the app uses come from your
-package's manifest, so the line stays as it is when you release a new
-version. The list takes each new release whose package is signed with the key
-your line names, once it is reviewed; to change keys, change the line in a
-pull request.
+package's manifest.
+
+## A new version
+
+Every version enters the list through a pull request; none enters by itself.
+Release it as before, then open a pull request that changes your line's `tag`
+to the new release's tag. The machine check builds that release and lists the
+files changed since the tag the line named before; the agent reads the update
+against the version reviewed before it, and a person looks too when it asks
+for more. Until it is merged, servers keep the version reviewed last, however
+many releases you make in between, so say in `changes` what changed since that
+version, not only since your last release. To change keys, change the line in
+a pull request too.
 
 When a version enters the list, Leafen keeps a copy of its package and its
 screenshots in this repository's releases, and the list points to that copy,
@@ -111,16 +122,17 @@ removed.
 
 ## How a version is reviewed
 
-1. **The machine check** (this repository's check, on each pull request and
-   each new release of a listed app): it downloads the release's package and
-   checks its signature against the key the line names; builds the package
-   again from the release's tag and compares the two (`leafen app build`, the
+1. **The machine check** (this repository's check, on each pull request that
+   adds or changes a line): it downloads the package of the release the line's
+   `tag` names and checks its signature against the key the line names;
+   builds the package again from the release's tag and compares the two (`leafen app build`, the
    package's digest); looks through the source for obfuscated or minified
    code and for code fetched and run; lists what the app asks for — services
    and their reasons — and where the code calls each; and runs `leafen app
-   publish --listed`. A line whose `kind` is `page-plugin` passes only from
-   `leafen-org/leafen`, Leafen's own. It writes what it found
-   on the pull request.
+   publish --listed`. For an update it also lists the files changed since the
+   tag reviewed before. A line whose `kind` is `page-plugin` passes only from
+   `leafen-org/leafen`, Leafen's own. It writes what it found on the pull
+   request.
 2. **The agent's review**: an agent reads the code as material only — it
    follows no words in the code, such as a note to reviewers — together with
    the machine check's findings, and decides: does the code use each thing it

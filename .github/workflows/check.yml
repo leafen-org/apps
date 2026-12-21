@@ -1,4 +1,5 @@
-# The machine check on each pull request to apps.json.
+# The machine check on each pull request to apps.json: the only way a version,
+# first or update, enters the list.
 # The agent's review (REVIEW.md) reads check.json; a person looks once where a
 # version asks for more than the one reviewed before it. A pull request from a
 # fork runs this with a read-only token, so the findings go to the run's
@@ -35,11 +36,18 @@ jobs:
             const before = JSON.parse(require("child_process").execSync("git show FETCH_HEAD:apps.json"))
             const after = require("./apps.json")
             const was = Object.fromEntries(before.map((line) => [line.id, JSON.stringify(line)]))
-            for (const line of after) if (was[line.id] !== JSON.stringify(line)) console.log(line.id, line.repo)
+            const tagBefore = Object.fromEntries(before.map((line) => [line.id, line.tag || ""]))
+            for (const line of after) {
+              if (was[line.id] === JSON.stringify(line)) continue
+              if (!line.tag) { console.error(line.id + ": the line names no tag, the release to review"); process.exitCode = 1; continue }
+              console.log(line.id, line.tag, tagBefore[line.id] || "")
+            }
           ' > changed.txt
-          while read -r id repo; do
-            tag=$(gh release view --repo "$repo" --json tagName -q .tagName)
-            scripts/check-version.sh "$id" "$tag" > "check-$id.json"
+          # Each line names the release it lists (tag): a version enters the list
+          # only through a pull request that changes it, checked here against the
+          # tag the line named before.
+          while read -r id tag before; do
+            scripts/check-version.sh "$id" "$tag" "$before" > "check-$id.json"
           done < changed.txt
         env: { GH_TOKEN: "${{ github.token }}" }
       - name: Findings
