@@ -1,5 +1,5 @@
 [
-  { "id": "games.aervoltis.squadron", "kind": "service-app", "repo": "melodysdreamj/leafen-aervoltis", "keyFingerprint": "d4dabd9d6a97d5c40f98d44580f5a8a2bd2ee190a8388431ab54e90872304a7c", "category": "games", "minLeafen": "0.10.1", "tag": "v2.0.1" },
+  { "id": "games.aervoltis.squadron", "kind": "service-app", "repo": "melodysdreamj/leafen-aervoltis", "keyFingerprint": "d4dabd9d6a97d5c40f98d44580f5a8a2bd2ee190a8388431ab54e90872304a7c", "category": "games", "minLeafen": "0.10.1", "tag": "v2.2.0" },
   { "id": "app.leafen.approvals", "kind": "page-plugin", "repo": "leafen-org/leafen",
     "keyFingerprint": "4eb1bf49a024360557ce198805d3eeaffa43452a4e0b35f0eed559b17a0f8556", "category": "work", "tag": "v0.10.1" },
   { "id": "app.leafen.briefing", "kind": "page-plugin", "repo": "leafen-org/leafen",
