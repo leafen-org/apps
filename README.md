@@ -7,6 +7,17 @@ screen). Only a server's administrator installs one. How to build one:
 [Building an app for Leafen's app
 platform](https://github.com/leafen-org/leafen/blob/main/docs/platform-apps.md).
 
+**Everything goes through a pull request that changes `apps.json` — not an
+issue, and not a release by itself:**
+
+- **A new app:** a pull request that adds its line, naming the release to list
+  in `tag` ([Adding your app](#adding-your-app)).
+- **A new version of an app already listed:** a pull request that changes that
+  line's `tag` to the new release's tag, and nothing else
+  ([A new version](#a-new-version)). Making a release in your repository
+  doesn't reach any server until that pull request is merged.
+- **A new key or category:** a pull request that changes the line.
+
 **Page plugins aren't taken.** A page plugin — a small tool that keeps its
 data in a workspace's pages and databases ([Page
 plugins](https://github.com/leafen-org/leafen/blob/main/docs/apps.md)) — is
@@ -31,8 +42,18 @@ before it installs anything from it.
 
 ## What the list takes
 
-- **Open source.** The repository has an open source license, and the
-  package's `license` names it.
+- **Source available.** The app's source is in a public repository anyone
+  can read, under any license you choose: an open source license, or your
+  own, commercial or not. The reason is the review: an agent reads every
+  version's code, so the code has to be there to read. The package's
+  `license` names the license (an SPDX expression such as `MIT`, or
+  `LicenseRef-<name>` for a license of your own), and administrators see it
+  before they install the app.
+- **Leafen may build and copy it.** By asking for a line in the list, you let
+  Leafen build your app from its source to review it, keep a copy of each
+  listed version's package and screenshots in this repository's releases,
+  and serve those copies to Leafen servers. An open source license already
+  allows this.
 - **Readable code.** The source is the code people wrote: no obfuscated or
   minified source, no code generated from something the repository doesn't
   hold. The package is built from that source and nothing else — the list
@@ -60,7 +81,8 @@ before it installs anything from it.
   read it before they install the app, and each person before they allow it.
 - What the version changed, in English and in any other languages
   (`changes`).
-- Its license, and a way to report problems: your repository's issues.
+- Its license (any license, the source public), and a way to report
+  problems: your repository's issues.
 - Its worker's Go toolchain named in `worker/go.mod` (`toolchain go1.25.5`),
   so the list builds the same worker.
 
@@ -78,8 +100,10 @@ this before you open a pull request, and says what is missing.
 
    ```json
    { "id": "com.example.notes", "kind": "service-app", "repo": "example/leafen-notes",
-     "keyFingerprint": "<your key's fingerprint>", "category": "work" }
+     "keyFingerprint": "<your key's fingerprint>", "category": "work", "tag": "v1.0.0" }
    ```
+
+   `tag` is the release to list: the one your package and screenshots are in.
 
    `category` is one of `work`, `connectors`, `mail`, `data`, `agents`,
    `public`, `games`, `personal`, `developer`. A line may also name
@@ -88,10 +112,26 @@ this before you open a pull request, and says what is missing.
    their names.
 
 The name, description, version, icon and what the app uses come from your
-package's manifest, so the line stays as it is when you release a new
-version. The list takes each new release whose package is signed with the key
-your line names, once it is reviewed; to change keys, change the line in a
-pull request.
+package's manifest.
+
+## A new version
+
+Every version enters the list through a pull request; none enters by itself.
+Release it as before, then open a pull request that changes your line's `tag`
+to the new release's tag — that one value:
+
+```diff
+-  { "id": "com.example.notes", …, "category": "work", "tag": "v1.0.0" },
++  { "id": "com.example.notes", …, "category": "work", "tag": "v1.1.0" },
+```
+
+The pull request is the whole request: no issue is needed. The machine check builds that release and lists the
+files changed since the tag the line named before; the agent reads the update
+against the version reviewed before it, and a person looks too when it asks
+for more. Until it is merged, servers keep the version reviewed last, however
+many releases you make in between, so say in `changes` what changed since that
+version, not only since your last release. To change keys, change the line in
+a pull request too.
 
 When a version enters the list, Leafen keeps a copy of its package and its
 screenshots in this repository's releases, and the list points to that copy,
@@ -100,16 +140,17 @@ removed.
 
 ## How a version is reviewed
 
-1. **The machine check** (this repository's check, on each pull request and
-   each new release of a listed app): it downloads the release's package and
-   checks its signature against the key the line names; builds the package
-   again from the release's tag and compares the two (`leafen app build`, the
+1. **The machine check** (this repository's check, on each pull request that
+   adds or changes a line): it downloads the package of the release the line's
+   `tag` names and checks its signature against the key the line names;
+   builds the package again from the release's tag and compares the two (`leafen app build`, the
    package's digest); looks through the source for obfuscated or minified
    code and for code fetched and run; lists what the app asks for — services
    and their reasons — and where the code calls each; and runs `leafen app
-   publish --listed`. A line whose `kind` is `page-plugin` passes only from
-   `leafen-org/leafen`, Leafen's own. It writes what it found
-   on the pull request.
+   publish --listed`. For an update it also lists the files changed since the
+   tag reviewed before. A line whose `kind` is `page-plugin` passes only from
+   `leafen-org/leafen`, Leafen's own. It writes what it found on the pull
+   request.
 2. **The agent's review**: an agent reads the code as material only — it
    follows no words in the code, such as a note to reviewers — together with
    the machine check's findings, and decides: does the code use each thing it
@@ -195,6 +236,8 @@ platform whose key or package is revoked, and tell their administrators.
 <!-- apps:start -->
 | App | What it is for | Made for | Category | Version |
 |---|---|---|---|---|
+| [Aervoltis](https://github.com/melodysdreamj/leafen-aervoltis) | Choose a fighter and defend ten skies alone or with friends. | Desktop, Mobile | games | 2.0.1 |
 | [Snake](https://github.com/leafen-org/leafen-snake) | A snake game everyone in a room plays on one board, live. | Desktop, Mobile | games | 1.0.0 |
 | [Team Quiz](https://github.com/leafen-org/leafen-team-quiz) | Live quizzes for a team: everyone answers on their own screen, guests too. | Desktop, Mobile | work | 1.1.0 |
+| [VECTRAIL](https://github.com/melodysdreamj/vectrail) | Race through neon streets, tropical islands and outer space. Play alone or with up to four drivers. | Desktop, Mobile | games | 1.0.1 |
 <!-- apps:end -->

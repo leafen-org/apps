@@ -1,0 +1,32 @@
+# Posts the machine check's findings (check.yml) on the pull request. It runs
+# after check.yml with a token that may comment, from this repository's own
+# files, and runs none of the pull request's code: it only reads the findings
+# check.yml left as an artifact.
+name: comment
+on:
+  workflow_run:
+    workflows: [check]
+    types: [completed]
+permissions:
+  actions: read
+  pull-requests: write
+jobs:
+  comment:
+    if: github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: findings
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      - name: Comment
+        run: |
+          n=$(cat pr-number.txt)
+          case "$n" in ''|*[!0-9]*) echo "no pull request number in the findings" >&2; exit 1;; esac
+          head=$(gh pr view "$n" --repo "$GITHUB_REPOSITORY" --json headRefOid -q .headRefOid)
+          if [ "$head" != "$HEAD_SHA" ]; then echo "pull request $n moved on since this check; its next check comments"; exit 0; fi
+          gh pr comment "$n" --repo "$GITHUB_REPOSITORY" --body-file comment.md
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}

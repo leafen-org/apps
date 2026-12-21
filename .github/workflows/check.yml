@@ -1,13 +1,15 @@
-# The machine check on each pull request to apps.json (draft — not run on GitHub yet).
+# The machine check on each pull request to apps.json: the only way a version,
+# first or update, enters the list.
 # The agent's review (REVIEW.md) reads check.json; a person looks once where a
-# version asks for more than the one reviewed before it.
+# version asks for more than the one reviewed before it. A pull request from a
+# fork runs this with a read-only token, so the findings go to the run's
+# summary and an artifact, and comment.yml posts them on the pull request.
 name: check
 on:
   pull_request:
     paths: [apps.json]
 permissions:
   contents: read
-  pull-requests: write
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -18,10 +20,15 @@ jobs:
       - uses: actions/setup-go@v5
         with: { go-version: stable }
       - name: Leafen
+        # The newest release's leafen program, from its signed image (a
+        # static Linux program): the releases carry the desktop apps and
+        # packages, not a Linux program of its own.
         run: |
-          gh release download --repo leafen-org/leafen --pattern 'leafen-linux-amd64.tar.gz' --dir /tmp/leafen
-          tar -xzf /tmp/leafen/leafen-linux-amd64.tar.gz -C /usr/local/bin leafen
-        env: { GH_TOKEN: "${{ github.token }}" }
+          mkdir -p "$RUNNER_TEMP/bin"
+          docker create --name leafen-cli ghcr.io/leafen-org/leafen:latest /usr/local/bin/leafen
+          docker cp leafen-cli:/usr/local/bin/leafen "$RUNNER_TEMP/bin/leafen"
+          docker rm leafen-cli
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
       - name: Each line added or changed
         run: |
           git fetch --depth 1 origin "${{ github.base_ref }}"
@@ -29,15 +36,30 @@ jobs:
             const before = JSON.parse(require("child_process").execSync("git show FETCH_HEAD:apps.json"))
             const after = require("./apps.json")
             const was = Object.fromEntries(before.map((line) => [line.id, JSON.stringify(line)]))
-            for (const line of after) if (was[line.id] !== JSON.stringify(line)) console.log(line.id, line.repo)
+            const tagBefore = Object.fromEntries(before.map((line) => [line.id, line.tag || ""]))
+            for (const line of after) {
+              if (was[line.id] === JSON.stringify(line)) continue
+              if (!line.tag) { console.error(line.id + ": the line names no tag, the release to review"); process.exitCode = 1; continue }
+              console.log(line.id, line.tag, tagBefore[line.id] || "")
+            }
           ' > changed.txt
-          while read -r id repo; do
-            tag=$(gh release view --repo "$repo" --json tagName -q .tagName)
-            scripts/check-version.sh "$id" "$tag" > "check-$id.json"
+          # Each line names the release it lists (tag): a version enters the list
+          # only through a pull request that changes it, checked here against the
+          # tag the line named before.
+          while read -r id tag before; do
+            scripts/check-version.sh "$id" "$tag" "$before" > "check-$id.json"
           done < changed.txt
         env: { GH_TOKEN: "${{ github.token }}" }
-      - name: Findings on the pull request
+      - name: Findings
+        if: always()
         run: |
-          { echo '### Machine check'; for f in check-*.json; do echo; echo "\`$f\`"; echo '```json'; cat "$f"; echo '```'; done; } > comment.md
-          gh pr comment "${{ github.event.pull_request.number }}" --body-file comment.md
-        env: { GH_TOKEN: "${{ github.token }}" }
+          { echo '### Machine check'; for f in check-*.json; do [ -e "$f" ] || continue; echo; echo "\`$f\`"; echo '```json'; cat "$f"; echo '```'; done; } > comment.md
+          cat comment.md >> "$GITHUB_STEP_SUMMARY"
+          echo "${{ github.event.pull_request.number }}" > pr-number.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: findings
+          path: |
+            comment.md
+            pr-number.txt
