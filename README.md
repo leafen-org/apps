@@ -240,8 +240,8 @@ platform whose key or package is revoked, and tell their administrators.
 |---|---|---|---|---|
 | [Aervoltis](https://github.com/melodysdreamj/leafen-aervoltis) | Win ten stages one by one, unlock fighters and weapons and combine modules in flight, alone or with up to three friends. | Desktop, Mobile | games | 3.0.0 |
 | [File Collection](https://github.com/leafen-org/leafen-files) | Every file you put in pages, images too, in one place: tag them, and put a view of them on any page. | Desktop, Mobile | work | 1.0.2 |
-| [Snake](https://github.com/leafen-org/leafen-snake) | A snake game everyone in a room plays on one board, live. | Desktop, Mobile | games | 1.0.1 |
+| [Snake](https://github.com/leafen-org/leafen-snake) | Snake for everyone in a room: live arenas for up to 16, forty adventure stages, an endless run and the classic board. | Desktop, Mobile | games | 2.0.0 |
 | [Team Quiz](https://github.com/leafen-org/leafen-team-quiz) | Live quizzes for a team: everyone answers on their own screen, guests too. | Desktop, Mobile | work | 1.1.0 |
 | [VECTRAIL](https://github.com/melodysdreamj/vectrail) | Arcade racing through neon Seoul, across islands and in orbit. Win 42 career events, collect 9 cars, combine parts, and race online with up to 4 drivers. | Desktop, Mobile | games | 2.0.0 |
-| [Wolha](https://github.com/melodysdreamj/wolha) | Defend the Moonlit Palace alone or with friends. Combine eight weapons and unleash team attacks. | Desktop, Mobile | games | 1.1.2 |
+| [Wolha](https://github.com/melodysdreamj/wolha) | Cross twelve moonlit nights alone or with friends. Combine 16 weapons and 12 charms to find 352 combinations. | Desktop, Mobile | games | 2.0.0 |
 <!-- apps:end -->
