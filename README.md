@@ -56,7 +56,9 @@ before it installs anything from it.
   allows this.
 - **Readable code.** The source is the code people wrote: no obfuscated or
   minified source, no code generated from something the repository doesn't
-  hold. The package is built from that source and nothing else — the list
+  hold. The check marks a line of more than 2,000 characters. Pictures,
+  sounds, fonts and other data go in the package as files, not as text in
+  the code. The package is built from that source and nothing else — the list
   builds it again from your release's tag and takes it only when the result
   is the same package.
 - **No remote code.** The app runs only the code in its package. It doesn't
@@ -145,7 +147,7 @@ removed.
    `tag` names and checks its signature against the key the line names;
    builds the package again from the release's tag and compares the two (`leafen app build`, the
    package's digest); looks through the source for obfuscated or minified
-   code and for code fetched and run; lists what the app asks for — services
+   code, for data written into the code as text, and for code fetched and run; lists what the app asks for — services
    and their reasons — and where the code calls each; and runs `leafen app
    publish --listed`. For an update it also lists the files changed since the
    tag reviewed before. A line whose `kind` is `page-plugin` passes only from

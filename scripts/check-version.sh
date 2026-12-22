@@ -46,9 +46,9 @@ REBUILT=$(ls "$WORK"/rebuilt/*.zip "$WORK"/rebuilt/*.leafenapp 2>/dev/null | hea
 unzip -q "$PACKAGE" -d "$WORK/released" && unzip -q "$REBUILT" -d "$WORK/built"
 rm -f "$WORK/released/signature.json" "$WORK/built/signature.json"
 SAME=false; diff -r -q "$WORK/released" "$WORK/built" > "$WORK/differs.txt" && SAME=true
-# 3. Obfuscated or minified source: long lines, packed scripts, code built from strings.
-MINIFIED=$(find "$SOURCE" -name node_modules -prune -o \( -name '*.js' -o -name '*.ts' -o -name '*.go' -o -name '*.html' \) -type f -print |
-  xargs awk 'length($0) > 500 { print FILENAME ":" FNR; nextfile }' | head -20)
+# 3. Obfuscated or minified source: lines over 2,000 characters, data written into the code as text, code built
+# from strings.
+READABLE=$(node scripts/readable-code.mjs "$SOURCE")
 REMOTE=$(grep -rnE 'eval\(|new Function\(|importScripts\(|import\(["'"'"']https?:' "$SOURCE" --include='*.js' --include='*.ts' --include='*.html' | head -20 || true)
 # 4. What it asks for, and where the code calls each (services' API paths, outside addresses).
 CALLS=$(grep -rnoE '/api/leafen/v1/[a-z-]+|https?://[A-Za-z0-9.-]+' "$SOURCE" --include='*.go' --include='*.js' --include='*.ts' | sort -u | head -200)
@@ -56,10 +56,10 @@ CALLS=$(grep -rnoE '/api/leafen/v1/[a-z-]+|https?://[A-Za-z0-9.-]+' "$SOURCE" --
 LISTED=$(leafen app publish "$PACKAGE" -o "$WORK/catalog" --screenshots "$WORK/shots" --listed \
   --package-url "https://leafen.org/apps/packages/$ID/$(basename "$PACKAGE")" 2>&1 || true)
 node -e '
-const [tag, same, minified, remote, calls, listed, before, changed] = process.argv.slice(1)
+const [tag, same, readable, remote, calls, listed, before, changed] = process.argv.slice(1)
 const lines = (text) => text.split("\n").filter(Boolean)
-const out = { tag, sameAsSource: same === "true", minified: lines(minified), remoteCode: lines(remote), calls: lines(calls), listed }
+const out = { tag, sameAsSource: same === "true", ...JSON.parse(readable), remoteCode: lines(remote), calls: lines(calls), listed }
 if (before) Object.assign(out, { reviewedBefore: before, changedSince: lines(changed) })
 console.log(JSON.stringify(out, null, 2))
-' "$TAG" "$SAME" "$MINIFIED" "$REMOTE" "$CALLS" "$LISTED" "$BEFORE" "$CHANGED" > check.json
+' "$TAG" "$SAME" "$READABLE" "$REMOTE" "$CALLS" "$LISTED" "$BEFORE" "$CHANGED" > check.json
 cat check.json

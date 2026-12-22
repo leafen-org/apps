@@ -19,6 +19,10 @@ pass.
 2. **Nothing runs that isn't in the package.** No downloaded code run, no
    code built from strings; one of Leafen's page plugins with `unsafe-eval`
    reaches no outside address. Obfuscated or minified source the check found is refused.
+   Data written into the code as text (`embeddedData`) isn't refused for being
+   there: read what the code makes of it. A picture, a sound or a font passes,
+   with a word asking for it as a file in the next version; anything that
+   becomes code, or that you can't tell, is refused.
 3. **What it says is true.** The name and description say what the app does;
    the screenshots show its real screens on each device it names, and claim
    nothing it isn't allowed to do; `changes` says what the version changed.
