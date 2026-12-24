@@ -18,6 +18,8 @@
     "keyFingerprint": "4eb1bf49a024360557ce198805d3eeaffa43452a4e0b35f0eed559b17a0f8556", "category": "games", "minLeafen": "0.10.3", "tag": "v1.0.0" },
   { "id": "app.leafen.snake", "kind": "service-app", "repo": "leafen-org/leafen-snake",
     "keyFingerprint": "4eb1bf49a024360557ce198805d3eeaffa43452a4e0b35f0eed559b17a0f8556", "category": "games", "minLeafen": "0.10.1", "tag": "v2.0.0" },
+  { "id": "app.leafen.huebreak", "kind": "service-app", "repo": "leafen-apps/leafen-huebreak",
+    "keyFingerprint": "4eb1bf49a024360557ce198805d3eeaffa43452a4e0b35f0eed559b17a0f8556", "category": "games", "minLeafen": "0.10.3", "tag": "v1.0.0" },
   { "id": "app.leafen.rallykeep", "kind": "service-app", "repo": "leafen-apps/leafen-rallykeep",
     "keyFingerprint": "4eb1bf49a024360557ce198805d3eeaffa43452a4e0b35f0eed559b17a0f8556", "category": "games", "minLeafen": "0.10.3", "tag": "v1.0.1" },
   { "id": "app.leafen.team-quiz", "kind": "service-app", "repo": "leafen-org/leafen-team-quiz",
