@@ -12,6 +12,8 @@
     "keyFingerprint": "4eb1bf49a024360557ce198805d3eeaffa43452a4e0b35f0eed559b17a0f8556", "category": "games", "minLeafen": "0.10.1", "tag": "v2.0.0" },
   { "id": "app.leafen.team-quiz", "kind": "service-app", "repo": "leafen-org/leafen-team-quiz",
     "keyFingerprint": "4eb1bf49a024360557ce198805d3eeaffa43452a4e0b35f0eed559b17a0f8556", "category": "work", "example": true, "tag": "v1.1.0" },
+  { "id": "app.leafen.glasswick", "kind": "service-app", "repo": "leafen-apps/leafen-glasswick",
+    "keyFingerprint": "4eb1bf49a024360557ce198805d3eeaffa43452a4e0b35f0eed559b17a0f8556", "category": "games", "minLeafen": "0.10.3", "tag": "v1.0.0" },
   { "id": "app.leafen.teamquiz", "kind": "page-plugin", "repo": "leafen-org/leafen",
     "keyFingerprint": "4eb1bf49a024360557ce198805d3eeaffa43452a4e0b35f0eed559b17a0f8556", "category": "games", "tag": "v0.10.1" },
   { "id": "games.wolha.night", "kind": "service-app", "repo": "melodysdreamj/wolha", "keyFingerprint": "61d9dea95f0e4f04b56c70b94e63d2c22cadef53cc7cf59c73f971702b343573", "category": "games", "minLeafen": "0.10.1", "tag": "v2.0.0" },
