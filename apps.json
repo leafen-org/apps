@@ -18,6 +18,8 @@
   { "id": "games.vectrail.racing", "kind": "service-app", "repo": "melodysdreamj/vectrail", "keyFingerprint": "2c5b07d763e841c1d408d5c3fe20cadfebf93d1a7cded9859d578583820e5abf", "category": "games", "minLeafen": "0.10.1", "tag": "v2.0.0" },
   { "id": "app.leafen.vault", "kind": "page-plugin", "repo": "leafen-org/leafen",
     "keyFingerprint": "4eb1bf49a024360557ce198805d3eeaffa43452a4e0b35f0eed559b17a0f8556", "category": "personal", "tag": "v0.10.1" },
+  { "id": "app.leafen.tiptoe-magpie", "kind": "service-app", "repo": "leafen-apps/leafen-tiptoe-magpie",
+    "keyFingerprint": "4eb1bf49a024360557ce198805d3eeaffa43452a4e0b35f0eed559b17a0f8556", "category": "games", "minLeafen": "0.10.3", "tag": "v1.0.0" },
   { "id": "app.leafen.webdav", "kind": "page-plugin", "repo": "leafen-org/leafen",
     "keyFingerprint": "4eb1bf49a024360557ce198805d3eeaffa43452a4e0b35f0eed559b17a0f8556", "category": "work", "tag": "v0.10.1" }
 ]
