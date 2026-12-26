@@ -11,7 +11,7 @@
   { "id": "app.leafen.files", "kind": "service-app", "repo": "leafen-org/leafen-files",
     "keyFingerprint": "4eb1bf49a024360557ce198805d3eeaffa43452a4e0b35f0eed559b17a0f8556", "category": "work", "minLeafen": "0.10.2", "tag": "v1.0.2" },
   { "id": "app.leafen.omok", "kind": "service-app", "repo": "leafen-apps/leafen-omok",
-    "keyFingerprint": "4eb1bf49a024360557ce198805d3eeaffa43452a4e0b35f0eed559b17a0f8556", "category": "games", "minLeafen": "0.10.3", "tag": "v1.0.0" },
+    "keyFingerprint": "4eb1bf49a024360557ce198805d3eeaffa43452a4e0b35f0eed559b17a0f8556", "category": "games", "minLeafen": "0.10.3", "tag": "v1.1.0" },
   { "id": "app.leafen.mail", "kind": "page-plugin", "repo": "leafen-org/leafen",
     "keyFingerprint": "4eb1bf49a024360557ce198805d3eeaffa43452a4e0b35f0eed559b17a0f8556", "category": "mail", "tag": "v0.10.1" },
   { "id": "app.leafen.sudoku", "kind": "service-app", "repo": "leafen-apps/leafen-sudoku",
