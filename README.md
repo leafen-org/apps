@@ -269,7 +269,7 @@ platform whose key or package is revoked, and tell their administrators.
 </tr>
 <tr>
 <td width="75"><img src="icons/app.leafen.omok.svg" alt="" width="48" height="48" align="absmiddle"></td>
-<td><b><a href="https://github.com/leafen-apps/leafen-omok">Omok</a></b><br>Five in a row with a friend, by a link.</td>
+<td><b><a href="https://github.com/leafen-apps/leafen-omok">Omok: Five in a Row</a></b><br>Five in a row with a friend, by a link.</td>
 </tr>
 <tr>
 <td width="75"><img src="icons/app.leafen.rallykeep.svg" alt="" width="48" height="48" align="absmiddle"></td>
