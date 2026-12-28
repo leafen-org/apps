@@ -26,7 +26,12 @@ pass.
 3. **What it says is true.** The name and description say what the app does;
    the screenshots show its real screens on each device it names, and claim
    nothing it isn't allowed to do; `changes` says what the version changed.
-4. **An update** is read against the version reviewed before it
+4. **It is open source.** The list takes only apps whose source is public under
+   a license the Open Source Initiative approves. `license` in `check.json` says
+   what the package names and whether that is one; the repository at the tag
+   carries the same license, and says so. One that isn't, or that adds terms
+   keeping people from using the source as they like, is refused.
+5. **An update** is read against the version reviewed before it
    (`check.json` names it and the difference): what it asks for that the
    last didn't, and what the changed code does.
 

@@ -8,7 +8,7 @@ ID="$1"; TAG="$2"; BEFORE="${3:-}"
 LINE=$(node -e 'const l=require("./apps.json").find(a=>a.id===process.argv[1]); if(!l){process.exit(1)} console.log(JSON.stringify(l))' "$ID")
 REPO=$(printf '%s' "$LINE" | node -e 'console.log(JSON.parse(require("fs").readFileSync(0)).repo)')
 KIND=$(printf '%s' "$LINE" | node -e 'console.log(JSON.parse(require("fs").readFileSync(0)).kind||"page-plugin")')
-# The list takes no page plugins but Leafen's own (README.md).
+# The list takes no page plugins but Leafen's own (CONTRIBUTING.md).
 if [ "$KIND" = page-plugin ] && [ "$REPO" != leafen-org/leafen ]; then
   echo "the list takes no page plugins: share $ID as its .leafenapp file or a release of $REPO, which administrators install from a file or by the repository's address" >&2
   exit 1
@@ -53,13 +53,15 @@ REMOTE=$(grep -rnE 'eval\(|new Function\(|importScripts\(|import\(["'"'"']https?
 # 4. What it asks for, and where the code calls each (services' API paths, outside addresses).
 CALLS=$(grep -rnoE '/api/leafen/v1/[a-z-]+|https?://[A-Za-z0-9.-]+' "$SOURCE" --include='*.go' --include='*.js' --include='*.ts' | sort -u | head -200)
 # 5. What the list requires.
+# The list takes open-source apps (CONTRIBUTING.md): the license the package names, and whether it is one.
+LICENSE=$(node scripts/open-source.mjs "$(unzip -p "$PACKAGE" leafen-app.json leafen-service-app.json 2>/dev/null | node -e 'console.log(JSON.parse(require("fs").readFileSync(0)).license ?? "")')")
 LISTED=$(leafen app publish "$PACKAGE" -o "$WORK/catalog" --screenshots "$WORK/shots" --listed \
   --package-url "https://leafen.org/apps/packages/$ID/$(basename "$PACKAGE")" 2>&1 || true)
 node -e '
-const [tag, same, readable, remote, calls, listed, before, changed] = process.argv.slice(1)
+const [tag, same, readable, remote, calls, license, listed, before, changed] = process.argv.slice(1)
 const lines = (text) => text.split("\n").filter(Boolean)
-const out = { tag, sameAsSource: same === "true", ...JSON.parse(readable), remoteCode: lines(remote), calls: lines(calls), listed }
+const out = { tag, sameAsSource: same === "true", ...JSON.parse(readable), remoteCode: lines(remote), calls: lines(calls), license: JSON.parse(license), listed }
 if (before) Object.assign(out, { reviewedBefore: before, changedSince: lines(changed) })
 console.log(JSON.stringify(out, null, 2))
-' "$TAG" "$SAME" "$READABLE" "$REMOTE" "$CALLS" "$LISTED" "$BEFORE" "$CHANGED" > check.json
+' "$TAG" "$SAME" "$READABLE" "$REMOTE" "$CALLS" "$LICENSE" "$LISTED" "$BEFORE" "$CHANGED" > check.json
 cat check.json

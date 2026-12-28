@@ -1,299 +1,211 @@
-# Leafen apps
+<p align="center"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/whole-dark.webp">
+  <img src="assets/whole-light.webp" alt="Leafen's apps in rows: Pages, Messenger, Drive, Office, File Collection, Team Quiz, Approvals and Daily Briefing, then row after row of games, fading out toward Leafen's own icon at the bottom." width="830">
+</picture></p>
 
-The list of apps that Leafen servers read: apps and games on Leafen's app
-platform (`service-app`), each a service of its own with a page, a worker and
-data of its own, which a server shows in its app market (Add app on the start
-screen). Only a server's administrator installs one. How to build one:
-[Building an app for Leafen's app
-platform](https://github.com/leafen-org/leafen/blob/main/docs/platform-apps.md).
+<h1 align="center">Leafen</h1>
 
-**Everything goes through a pull request that changes `apps.json` — not an
-issue, and not a release by itself:**
+<p align="center"><b>Every kind of app, in one place you run yourself.</b><br>
+Notes, chat, files, documents, and a dozen games. One account opens them all.<br>
+Safe to install: every app you can install has public code, and every version is checked first.</p>
 
-- **A new app:** a pull request that adds its line, naming the release to list
-  in `tag` ([Adding your app](#adding-your-app)).
-- **A new version of an app already listed:** a pull request that changes that
-  line's `tag` to the new release's tag, and nothing else
-  ([A new version](#a-new-version)). Making a release in your repository
-  doesn't reach any server until that pull request is merged.
-- **A new key or category:** a pull request that changes the line.
+<p align="center">
+  <a href="#why-leafen">Why Leafen</a> ·
+  <a href="#get-started"><b>Get started</b></a> ·
+  <a href="#apps">Apps</a> ·
+  <a href="#games">Games</a>
+</p>
 
-**Page plugins aren't taken.** A page plugin — a small tool that keeps its
-data in a workspace's pages and databases ([Page
-plugins](https://github.com/leafen-org/leafen/blob/main/docs/apps.md)) — is
-shared by its maker as its `.leafenapp` file or a release of its GitHub
-repository, which an administrator installs from a file or by the
-repository's address; a pull request adding one is closed. Leafen's own page
-plugins stay in the list (`"kind": "page-plugin"`, from
-`leafen-org/leafen`), so servers find them in the pages' Settings →
-Organization → Page plugins as before.
+<p align="center"><img src="assets/clips/install.webp" alt="On the start screen Add app is pressed and File Collection is picked, a window says Leafen reviewed it, that it reads pages and that nothing goes out, Install is pressed, its icon is on the start screen, and the app opens with every file from the pages in one place" width="830"></p>
 
-There is no separate store website: administrators browse, read and install
-apps inside Leafen, and the table at the end of this page lists them for
-anyone without Leafen. `https://leafen.org/apps/` gives servers the fixed
-addresses they read, and sends each on to where the file is kept now (see
-[Where the files are](#where-the-files-are)).
+## Why Leafen
 
-Leafen servers don't read `apps.json` itself. This repository's release
-`catalog` carries `catalog.json`, made from it and signed with Leafen's list
-key, and servers read it at `https://leafen.org/apps/catalog.json`. A server
-checks the list's signature, then each package's SHA-256 and its signature
-before it installs anything from it.
+- **Easy to add.** Pick an app and press Install. It is on your start screen, ready to open.
+- **One account.** Sign in once and every app knows you. Add people, and each gets an account of their own.
+- **Safe.** Every app you can install has public code, an agent checks every version, and you see what an app asks for before you install it. [How it is checked](https://github.com/leafen-org/apps/blob/main/REVIEW.md)
+- <a name="adding-your-app"></a>**Open to everyone.** Anyone can add an open-source app. Once it passes the safety review, everyone can use it. Your AI agent can make one with you. [Make an app](https://github.com/leafen-org/leafen/blob/main/docs/platform-apps.md) · [Add it](CONTRIBUTING.md#adding-your-app)
+- **Yours.** It runs on your own computer, NAS or server, and what you put in it stays there.
+- **On your phone too.** Open it in the browser, and add any app to the home screen.
 
-## What the list takes
+## Get started
 
-- **Source available.** The app's source is in a public repository anyone
-  can read, under any license you choose: an open source license, or your
-  own, commercial or not. The reason is the review: an agent reads every
-  version's code, so the code has to be there to read. The package's
-  `license` names the license (an SPDX expression such as `MIT`, or
-  `LicenseRef-<name>` for a license of your own), and administrators see it
-  before they install the app.
-- **Leafen may build and copy it.** By asking for a line in the list, you let
-  Leafen build your app from its source to review it, keep a copy of each
-  listed version's package and screenshots in this repository's releases,
-  and serve those copies to Leafen servers. An open source license already
-  allows this.
-- **Readable code.** The source is the code people wrote: no obfuscated or
-  minified source, no code generated from something the repository doesn't
-  hold. The check marks a line of more than 2,000 characters. Pictures,
-  sounds, fonts and other data go in the package as files, not as text in
-  the code. The package is built from that source and nothing else — the list
-  builds it again from your release's tag and takes it only when the result
-  is the same package.
-- **No remote code.** The app runs only the code in its package. It doesn't
-  download code and run it.
-- **What it asks for, it uses.** Each service the app asks for (`uses`) is
-  used by the code, only as its reason says.
-- **Every version is reviewed** before servers see it: the first and each
-  update, which is read against the version reviewed before it.
+**On your computer:** get the app for Windows, macOS or Linux at [leafen.org](https://leafen.org).
 
-## What each version gives
+**On a server or a NAS,** with Docker:
 
-- An icon: a drawing (SVG), or a square picture of at least 256 pixels, of at
-  most 16 KiB. Its look is yours; Leafen's own ink-line style is for Leafen's
-  apps.
-- Its name and a line on what it is for, in English and in any other
-  languages you like.
-- The devices it is made for — `mobile`, `desktop` or both — and two or more
-  screenshots on each (`mobile-1.png`, `desktop-1.png` …, PNG, JPEG or WebP, at
-  most 8 on each, 4 MiB each).
-- For each service it uses, why and how, in English and in any other
-  languages (`why` in the manifest). Administrators
-  read it before they install the app, and each person before they allow it.
-- What the version changed, in English and in any other languages
-  (`changes`).
-- Its license (any license, the source public), and a way to report
-  problems: your repository's issues.
-- Its worker's Go toolchain named in `worker/go.mod` (`toolchain go1.25.5`),
-  so the list builds the same worker.
-
-`leafen app publish <package> --screenshots <folder> --listed` checks all of
-this before you open a pull request, and says what is missing.
-
-## Adding your app
-
-1. Publish your app's package as an asset of a release of your own GitHub
-   repository: `<slug>-<version>.zip` (`leafen app build`), and its
-   screenshots beside it.
-2. Sign it with your key (`leafen app key`, then `leafen platform-app sign`),
-   its fingerprint in your manifest's `developer.keyFingerprint`.
-3. Open a pull request that adds one line to `apps.json`:
-
-   ```json
-   { "id": "com.example.notes", "kind": "service-app", "repo": "example/leafen-notes",
-     "keyFingerprint": "<your key's fingerprint>", "category": "work", "tag": "v1.0.0" }
-   ```
-
-   `tag` is the release to list: the one your package and screenshots are in.
-
-   `category` is one of `work`, `connectors`, `mail`, `data`, `agents`,
-   `public`, `games`, `personal`, `developer`. A line may also name
-   `"minLeafen"`, the oldest Leafen your app installs on; Leafen's own
-   sample apps carry `"example": true`, which marks them as samples beside
-   their names.
-
-The name, description, version, icon and what the app uses come from your
-package's manifest.
-
-## A new version
-
-Every version enters the list through a pull request; none enters by itself.
-Release it as before, then open a pull request that changes your line's `tag`
-to the new release's tag — that one value:
-
-```diff
--  { "id": "com.example.notes", …, "category": "work", "tag": "v1.0.0" },
-+  { "id": "com.example.notes", …, "category": "work", "tag": "v1.1.0" },
+```sh
+curl -fsSLO https://raw.githubusercontent.com/leafen-org/leafen/main/compose.yaml
+docker compose up -d
+docker compose exec leafen leafen setup link
 ```
 
-The pull request is the whole request: no issue is needed. The machine check builds that release and lists the
-files changed since the tag the line named before; the agent reads the update
-against the version reviewed before it, and a person looks too when it asks
-for more. Until it is merged, servers keep the version reviewed last, however
-many releases you make in between, so say in `changes` what changed since that
-version, not only since your last release. To change keys, change the line in
-a pull request too.
+The last line prints a link to make your account. Then press **Add app** on the start screen. [Install guide](https://github.com/leafen-org/leafen/blob/main/docs/install.md) · [Self-hosting guide](https://github.com/leafen-org/leafen/blob/main/docs/self-hosting.md)
 
-When a version enters the list, Leafen keeps a copy of its package and its
-screenshots in this repository's releases, and the list points to that copy,
-so a version that was reviewed keeps installing even if your release is later
-removed.
+## <a name="apps-and-games"></a>Apps
 
-## How a version is reviewed
+Pages, Messenger, Drive and Office are made with one goal: bring what you already have, and go on using it. Sign in once, and every app here opens with the same account.
 
-1. **The machine check** (this repository's check, on each pull request that
-   adds or changes a line): it downloads the package of the release the line's
-   `tag` names and checks its signature against the key the line names;
-   builds the package again from the release's tag and compares the two (`leafen app build`, the
-   package's digest); looks through the source for obfuscated or minified
-   code, for data written into the code as text, and for code fetched and run; lists what the app asks for — services
-   and their reasons — and where the code calls each; and runs `leafen app
-   publish --listed`. For an update it also lists the files changed since the
-   tag reviewed before. A line whose `kind` is `page-plugin` passes only from
-   `leafen-org/leafen`, Leafen's own. It writes what it found on the pull
-   request.
-2. **The agent's review**: an agent reads the code as material only — it
-   follows no words in the code, such as a note to reviewers — together with
-   the machine check's findings, and decides: does the code use each thing it
-   asks for, and only as its reason says; is the description true; do the
-   screenshots show the app's real screens, and claim nothing it isn't allowed
-   to do. An update is read against the version reviewed before it.
-3. **A person** looks once at a version that asks for more than the one
-   reviewed before it — a new service, or changing where it read.
+### <img src="assets/icons/pages.png" alt="" width="36" height="36" align="absmiddle"> Pages
 
-Leafen's own page plugins go through the same review, each outside address
-the plugin declares read in place of a service.
+**The open-source Notion alternative.** Made to let you bring what you have in Notion and keep using it the way you do now. Pages, databases, views and comments come over. [More](https://github.com/leafen-org/leafen)
 
-A version that passes enters the list; one that doesn't is answered on the
-pull request with what to change.
+<p align="center"><a href="https://github.com/leafen-org/leafen"><img src="assets/clips/pages.webp" alt="The import from Notion runs to its end, and the page it brought opens with its comments, a board and the same plan as a table" width="800"></a></p>
 
-## When a version enters the list
+### <img src="assets/icons/messenger.png" alt="" width="36" height="36" align="absmiddle"> Messenger
 
-1. Fetch the package and its screenshots from the app's release, then check
-   the package the way a server does: the key the line names signed it, and
-   its id and version are what its manifest says.
-2. Keep copies in this repository's releases, the files as they are: one
-   release per app, tagged with its id, which never becomes the latest
-   release (that is `catalog`, which carries `catalog.json`). A version adds its files to it
-   and replaces none: `<slug>-<version>.zip` (`.leafenapp` for one of
-   Leafen's page plugins),
-   and its screenshots as `<version>-mobile-1.png`, `<version>-desktop-1.png` ….
+**The open-source Slack alternative.** Made to let you bring your Slack and keep working the way you do now. Messages come over with their times, threads and reactions, and the bots you wrote for Slack answer here once you change their address and token. [More](https://github.com/leafen-org/leafen-messenger)
 
-   ```bash
-   gh release create "$ID" --repo leafen-org/apps --latest=false --title "$ID" \
-     --notes "Copies of the listed versions of $ID."   # the app's first version only
-   gh release upload "$ID" --repo leafen-org/apps "$FILE" "$VERSION"-mobile-1.png …   # never --clobber
-   ```
-   `scripts/copy-version.sh <id> <the app's release tag>` does this and the
-   next step.
-3. Make the version's entry with the fixed addresses on leafen.org:
-   `leafen app publish <file> --package-url https://leafen.org/apps/packages/<id>/<file> --screenshots <folder> --screenshots-url https://leafen.org/apps/screenshots/<id>/<version> --listed`.
-   The entry's `package.sha256` and `size`, and each screenshot's `sha256`,
-   are the copies', which are the same files as the app's release.
-4. Make and sign `catalog.json` (`leafen app catalog`), put it and
-   `catalog.json.sig` in the release `catalog` in place of the two there,
-   the index first and its signature right after, and make the list below
-   again from it, with the icons in `icons/` (`node scripts/apps-table.mjs catalog.json README.md`):
+<p align="center"><a href="https://github.com/leafen-org/leafen-messenger"><img src="assets/clips/messenger.webp" alt="A Slack export is given to the import page, people are matched, the messages come in, and an old thread opens with its reactions" width="800"></a></p>
 
-   ```bash
-   gh release upload catalog --repo leafen-org/apps --clobber catalog.json catalog.json.sig
-   ```
-   A server reads the index, then its signature. One that reads them between
-   the two replacements, or while one is briefly gone, finds a signature that
-   doesn't hold: it takes nothing from that read, keeps the list it read
-   last, and reads again at its next upkeep, within the hour.
+### <img src="assets/icons/drive.png" alt="" width="36" height="36" align="absmiddle"> Drive
 
-## Where the files are
+**The open-source Google Drive alternative.** Made to let you bring your Google Drive and keep using it the way you do now. Give it the ZIP that Google Takeout makes, or drop in a folder. [More](https://github.com/leafen-org/leafen-drive)
 
-Servers read fixed addresses on leafen.org, which Cloudflare sends on with a
-temporary redirect (302) to where the files are kept now — this repository's
-releases. Moving them later (to Cloudflare R2) changes only these rules, not
-the list or any server:
+<p align="center"><a href="https://github.com/leafen-org/leafen-drive"><img src="assets/clips/drive.webp" alt="A folder is dragged from the computer onto My Drive, and opens once it is up" width="800"></a></p>
 
-| Address on leafen.org | Sent on to |
-|---|---|
-| `/apps/catalog.json`, `/apps/catalog.json.sig` | `https://github.com/leafen-org/apps/releases/download/catalog/catalog.json` (`.sig`) |
-| `/apps/packages/*/*` | `https://github.com/leafen-org/apps/releases/download/${1}/${2}` |
-| `/apps/screenshots/*/*/*` | `https://github.com/leafen-org/apps/releases/download/${1}/${2}-${3}` |
+### <img src="assets/icons/office.png" alt="" width="36" height="36" align="absmiddle"> Office
 
-A server follows at most two redirects, each to an https address, and
-checks what arrives the same way after them: its size against its limit as
-it downloads, going on from where a cut download stopped, then its SHA-256
-against the entry. The way from leafen.org to a file takes both (GitHub's
-download address sends on to its file host), so each rule sends straight to
-a release's own download address: never to `releases/latest/`, which GitHub
-sends on once more, nor through another redirect of leafen.org's.
+**The open-source Google Docs alternative.** Made to take the Word, Excel and PowerPoint files you have, just as they are. They open, edit and save in their own format. [More](https://github.com/leafen-org/leafen-office)
 
-## Removing an app
+<p align="center"><a href="https://github.com/leafen-org/leafen-office"><img src="assets/clips/office.webp" alt="A number changes in an Excel file, and its totals and chart follow" width="800"></a></p>
 
-An app leaves the list when its line is removed. A version or a key can be
-revoked: `platform-revoked.json` (a key's fingerprint or a package's digest,
-and the reason), and `revoked.json` for Leafen's own page plugins (id,
-packageHash, reason). Servers stop an installed app on the app
-platform whose key or package is revoked, and tell their administrators.
+### <img src="assets/icons/leafen-files.png" alt="" width="36" height="36" align="absmiddle"> File Collection
 
-## Apps and games
+**Every file in your pages, in one place.** Images too. Tag them, and put a view of them on any page. [More](https://github.com/leafen-org/leafen-files)
 
-<!-- apps:start -->
+<p align="center"><a href="https://github.com/leafen-org/leafen-files"><img src="assets/clips/file-collection.webp" alt="The files in the pages as a list, then only the images, then all of them as a grid" width="800"></a></p>
+
+### <img src="assets/icons/leafen-team-quiz.png" alt="" width="36" height="36" align="absmiddle"> Team Quiz
+
+**Live quizzes.** Everyone answers on their own screen, guests too. [More](https://github.com/leafen-org/leafen-team-quiz)
+
+<p align="center"><a href="https://github.com/leafen-org/leafen-team-quiz"><img src="assets/clips/team-quiz.webp" alt="A quiz on world capitals: the game code, a question with four answers, and the scores" width="800"></a></p>
+
+### Being made
+
+- **Calendar**: keeps your other calendars and Leafen in step
+- **Booking**: a link where people pick a time
+- **Monitoring**: watches your sites and servers, with a status page
+- **Web Alerts**: tells you when a page changes or a new post is up
+- **Signage**: menus and notices on a screen on the wall
+
+## Games
+
+Press one and it opens in your browser. Nothing to install, no sign-in. (Homestretch, Omok and Sudoku Haru open their own pages on GitHub for now.) A dozen of them are on [the list](LISTED.md) so far, to add to your own Leafen.
+
 <table>
-<tr><th colspan="2" align="left">Apps</th></tr>
-<tr>
-<td width="75"><img src="icons/app.leafen.files.svg" alt="" width="48" height="48" align="absmiddle"></td>
-<td><b><a href="https://github.com/leafen-org/leafen-files">File Collection</a></b><br>Every file you put in pages, images too, in one place: tag them, and put a view of them on any page.</td>
-</tr>
-<tr>
-<td width="75"><img src="icons/app.leafen.team-quiz.svg" alt="" width="48" height="48" align="absmiddle"></td>
-<td><b><a href="https://github.com/leafen-org/leafen-team-quiz">Team Quiz</a></b><br>Live quizzes for a team: everyone answers on their own screen, guests too.</td>
-</tr>
-<tr><th colspan="2" align="left">Games</th></tr>
-<tr>
-<td width="75"><img src="icons/games.aervoltis.squadron.svg" alt="" width="48" height="48" align="absmiddle"></td>
-<td><b><a href="https://github.com/melodysdreamj/leafen-aervoltis">Aervoltis</a></b><br>Win ten stages one by one, unlock fighters and weapons and combine modules in flight, alone or with up to three friends.</td>
-</tr>
-<tr>
-<td width="75"><img src="icons/app.leafen.dyelight.svg" alt="" width="48" height="48" align="absmiddle"></td>
-<td><b><a href="https://github.com/leafen-apps/leafen-dyelight">Dyelight</a></b><br>Pour colored water until every glass is one color. Red, yellow and blue mix. A new puzzle each day, the same for everyone here.</td>
-</tr>
-<tr>
-<td width="75"><img src="icons/app.leafen.glasswick.svg" alt="" width="48" height="48" align="absmiddle"></td>
-<td><b><a href="https://github.com/leafen-apps/leafen-glasswick">Glasswick</a></b><br>Climb a dark tower with a deck of cards. Every card you play lights your lantern, and four of a color set it ablaze.</td>
-</tr>
-<tr>
-<td width="75"><img src="icons/app.leafen.homestretch.svg" alt="" width="48" height="48" align="absmiddle"></td>
-<td><b><a href="https://github.com/leafen-apps/leafen-homestretch">Homestretch Solitaire</a></b><br>Classic solitaire where every deal can be won. Hold your cards back, then send them all home in one long run.</td>
-</tr>
-<tr>
-<td width="75"><img src="icons/app.leafen.islewake.svg" alt="" width="48" height="48" align="absmiddle"></td>
-<td><b><a href="https://github.com/leafen-apps/leafen-islewake">Islewake</a></b><br>A living sea of small isles. Push the tide, let two alike meet, and fill boats that make every isle beside them grow.</td>
-</tr>
-<tr>
-<td width="75"><img src="icons/app.leafen.omok.svg" alt="" width="48" height="48" align="absmiddle"></td>
-<td><b><a href="https://github.com/leafen-apps/leafen-omok">Omok: Five in a Row</a></b><br>Five in a row with a friend, by a link.</td>
-</tr>
-<tr>
-<td width="75"><img src="icons/app.leafen.rallykeep.svg" alt="" width="48" height="48" align="absmiddle"></td>
-<td><b><a href="https://github.com/leafen-apps/leafen-rallykeep">Rallykeep</a></b><br>A small king runs between the floors of his castle, and whoever he cheers lets loose.</td>
-</tr>
-<tr>
-<td width="75"><img src="icons/app.leafen.snake.svg" alt="" width="48" height="48" align="absmiddle"></td>
-<td><b><a href="https://github.com/leafen-org/leafen-snake">Snake</a></b><br>Snake for everyone in a room: live arenas for up to 16, forty adventure stages, an endless run and the classic board.</td>
-</tr>
-<tr>
-<td width="75"><img src="icons/app.leafen.sudoku.svg" alt="" width="48" height="48" align="absmiddle"></td>
-<td><b><a href="https://github.com/leafen-apps/leafen-sudoku">Sudoku Haru</a></b><br>One new puzzle a day, the same for everyone.</td>
-</tr>
-<tr>
-<td width="75"><img src="icons/app.leafen.tiptoe-magpie.svg" alt="" width="48" height="48" align="absmiddle"></td>
-<td><b><a href="https://github.com/leafen-apps/leafen-tiptoe-magpie">Tiptoe Magpie</a></b><br>A baby magpie that can't fly yet hops up the sky. Land on tiptoe three times in a row, and for a moment it flies.</td>
-</tr>
-<tr>
-<td width="75"><img src="icons/games.vectrail.racing.svg" alt="" width="48" height="48" align="absmiddle"></td>
-<td><b><a href="https://github.com/melodysdreamj/vectrail">VECTRAIL</a></b><br>Arcade racing through neon Seoul, across islands and in orbit. Win 42 career events, collect 9 cars, combine parts, and race online with up to 4 drivers.</td>
-</tr>
-<tr>
-<td width="75"><img src="icons/games.wolha.night.svg" alt="" width="48" height="48" align="absmiddle"></td>
-<td><b><a href="https://github.com/melodysdreamj/wolha">Wolha</a></b><br>Cross twelve moonlit nights alone or with friends. Combine 16 weapons and 12 charms to find 352 combinations.</td>
-</tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/firework-kart-racing/"><img src="assets/all/kart-race.webp" alt="A racer boosts over a bridge and takes the lead in an item race." width="230"></a><br><b>Firework Kart Racing</b><br><sub>Hold on for gold. Keep the fuse alight.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/rallykeep/"><img src="assets/all/castle.webp" alt="On a desktop, the king rallies his archers against the Moss dragon by moonlight." width="230"></a><br><b>Rallykeep</b><br><sub>One small king. Five floors. Run!</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/honk-let-me-out/"><img src="assets/all/parking-out.webp" alt="The player clears paths through a crowded parking lot one color at a time." width="230"></a><br><b>Honk! Let Me Out</b><br><sub>Push one car. Watch its whole colour follow.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/wolha/"><img src="assets/all/wolha.webp" alt="On a desktop, Yoonseul guides her flock of paper cranes through the crowd." width="230"></a><br><b>Wolha</b><br><sub>Cross twelve moonlit nights, alone or with friends.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/bubble-pop-battle/"><img src="assets/all/swell-pop.webp" alt="The player drags across matching faces and bursts the growing bubbles to attack the opponent." width="230"></a><br><b>Bubble Pop Battle</b><br><sub>Grow them, line them up, and let one tap paint the whole jar.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/vectrail/"><img src="assets/all/vectrail.webp" alt="A racer drifts through Seoul in pursuit of the lead car." width="230"></a><br><b>VECTRAIL</b><br><sub>Race through neon Seoul, across islands and in orbit.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/underbrook/"><img src="assets/all/water-dig.webp" alt="Carve a channel through the sandbank and guide water to the rabbit’s jar." width="230"></a><br><b>Under&shy;brook</b><br><sub>Dig the earth. Let the water down.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/tumblehush/"><img src="assets/all/sling.webp" alt="A stone flies from the slingshot and knocks down a stack of kitchenware." width="230"></a><br><b>Tumble&shy;hush</b><br><sub>Bend the pine. Bring it all down. Let the mountain sleep.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/islewake/"><img src="assets/all/merge-tiles.webp" alt="The player drags the tide to merge islands in the Coral Lagoon." width="230"></a><br><b>Islewake</b><br><sub>Push the tide. Grow the isles.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/animal-rest-garden/"><img src="assets/all/cozy-hideaway.webp" alt="The player pets a bear and its neighbors in the lamplit garden." width="230"></a><br><b>Animal Rest Garden</b><br><sub>Light the lamp. Someone will come.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/hero-lineup/"><img src="assets/all/hero-lineup.webp" alt="The player chains two star attacks against a line of forest monsters." width="230"></a><br><b>Star Chain Heroes</b><br><sub>Stand five heroes. Link their stars.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/fathomaw/"><img src="assets/all/deep-eater.webp" alt="The swimmer follows the mouse and gulps down whole shoals with its jaws wide open." width="230"></a><br><b>Fathomaw</b><br><sub>Start as a mouthful. End as the whole sea&#x27;s last meal.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/dyelight/"><img src="assets/all/water-sort.webp" alt="The little cup holds a layer of pink while the player sorts the other colors." width="230"></a><br><b>Dyelight</b><br><sub>Pour. Mix. Fill the glasses with light.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/after-school-volleyball/"><img src="assets/all/volleyball-three.webp" alt="Reed Point punches a golden spike through the block to score in the arena." width="230"></a><br><b>After School Volleyball</b><br><sub>Jump first. Hang. Choose. Hit.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/withysplash/"><img src="assets/all/splash-grid.webp" alt="A player blasts through baskets with water balloons on desktop." width="230"></a><br><b>Withy&shy;splash</b><br><sub>Lay a balloon. Let the water run. Catch them in a bubble.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/street-swallower/"><img src="assets/all/hungry-hole.webp" alt="The player steers the hole along the waterfront to swallow beach umbrellas and striped stalls." width="230"></a><br><b>Street Swallower</b><br><sub>Bite its foot. Down it comes.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/hamster-snack/"><img src="assets/all/rope-cut.webp" alt="A snip and two puffs of air send the treat past the stars before a tap pops its bubble." width="230"></a><br><b>Snip a Hamster Snack</b><br><sub>Snip the string. Feed the hamster. Slurp the tail.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/glasswick/"><img src="assets/all/card-tower.webp" alt="Wick draws a Slash and strikes the foe to set the lantern ablaze." width="230"></a><br><b>Glasswick</b><br><sub>Every card you play is a flame. Fill the lantern, and it blazes.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/animal-track-team/"><img src="assets/all/train-race.webp" alt="The player claps for a squirrel racing up a seaside cliff." width="230"></a><br><b>Animal Track Team</b><br><sub>Train one small animal. Then let it run.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/cover-shot/"><img src="assets/all/cover-shot.webp" alt="The crew targets the brushes of the Old Broom and ducks behind cover." width="230"></a><br><b>Lampline</b><br><sub>Five lamplighters hold the last lit street.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/quaypost/"><img src="assets/all/jigsaw-pieces.webp" alt="Five pieces snap into place to complete a picture of a sailing regatta." width="230"></a><br><b>Quaypost</b><br><sub>Old postcards, thick cardboard, a quiet desk.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/roofhoppers/"><img src="assets/all/lucky-village.webp" alt="On a desktop, the player picks a die and lands a harvest in a village of vegetable roofs." width="230"></a><br><b>Roof&shy;hoppers</b><br><sub>Hop over a field and leave one. Stop on it and take them all.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/aervoltis/"><img src="assets/all/aervoltis.webp" alt="A fighter weaves between bullets and blasts enemy ships above the Caldera Fort." width="230"></a><br><b>Aervoltis</b><br><sub>Fly ten stages, unlock fighters and weapons.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/carvemere/"><img src="assets/all/fishing.webp" alt="The angler holds and drags to reel in a Moonback on the mountain lake." width="230"></a><br><b>Carve&shy;mere</b><br><sub>Read the fish. Print it. Let it go.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/nodderby/"><img src="assets/all/header-duel.webp" alt="On a desktop, Griddle shoots past the spinning bumper and scores at the fairground." width="230"></a><br><b>Nodderby</b><br><sub>Two big heads. One ball. One minute.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/cinderline/"><img src="assets/all/pinball.webp" alt="A player works both flippers on Fogmouth Quay as the score climbs." width="230"></a><br><b>Coalwick</b><br><sub>Pinball on a night railway.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/windle-row/"><img src="assets/all/carry-shop.webp" alt="The clerk carries fresh loaves across the bakery as customers arrive by lamplight." width="230"></a><br><b>Windle Row</b><br><sub>Carry it. Stack it. Keep everyone wound up.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/paperjaw/"><img src="assets/all/boxing-ring.webp" alt="Dodge Nell&#x27;s swing and counter with a combination." width="230"></a><br><b>Paperjaw</b><br><sub>Read the shoulder. Slip the punch. Hit the mark it leaves.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/dalnubi/"><img src="assets/all/go-stop.webp" alt="A player matches cards by month and gathers the winnings against the Rabbit." width="230"></a><br><b>Dalnubi</b><br><sub>Lay a flower on a flower. Dare one more go.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/kerbful/"><img src="assets/all/bus-queue.webp" alt="At the fairground, a player clicks buses in sequence to pick up the waiting crowd." width="230"></a><br><b>Kerbful</b><br><sub>Read the line. Line up the buses. Let everyone board at once.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/ember-arena/"><img src="assets/all/auto-arena.webp" alt="On a desktop, the captain times an ember throw to help a fighter in a crowded ring." width="230"></a><br><b>Ember Arena</b><br><sub>Pick your people. Set them in the ring. Pass the ember on.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/peelwick/"><img src="assets/all/cluster-pop.webp" alt="Peel groups of stickers to open the envelopes and trigger a cascade." width="230"></a><br><b>Peelwick</b><br><sub>Peel a patch. Puff the rest.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/hoop-duel/"><img src="assets/all/hoop-duel.webp" alt="A player sinks a three and blocks the reply on desktop." width="230"></a><br><b>Muralside</b><br><sub>Break an ankle. Paint the wall.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/gyrelle/"><img src="assets/all/spiral-drop.webp" alt="The ball picks up color and breaks through a stack on the daily pillar." width="230"></a><br><b>Gyrelle</b><br><sub>Turn the pillar. Take a color. Fall through all of it.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/huebreak/"><img src="assets/all/brick-break.webp" alt="The mouse steers the paddle beneath three balls as they break the colored glass." width="230"></a><br><b>Huebreak</b><br><sub>Match the light. Break the glass.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/snap-kitchen/"><img src="assets/all/kitchen-rush.webp" alt="The cook rushes between stations to feed a tour bus full of guests on desktop." width="230"></a><br><b>Snap Kitchen</b><br><sub>Throw it. It sticks.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/gate-pick-run/"><img src="assets/all/gate-pick-run.webp" alt="On desktop, the crowd triples at a gate and charges into a rival group on a snowy road." width="230"></a><br><b>Tapestride</b><br><sub>Take one gate. The other one waits up ahead.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/snake/"><img src="assets/all/snake.webp" alt="Weave between the gears and collect fruit with the mouse." width="230"></a><br><b>Snake</b><br><sub>Live arenas for up to sixteen, and forty stages.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/smudgepile/"><img src="assets/all/animal-stack.webp" alt="A player turns and drops painted animals onto a wobbly stack at night." width="230"></a><br><b>Smudge&shy;pile</b><br><sub>Pile them up. Don&#x27;t be the one who drops the cow.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/dungeon-hotel-shootout/"><img src="assets/all/room-shooter.webp" alt="On a desktop, the player aims across a crowded hotel room while dodging shots." width="230"></a><br><b>Dungeon Hotel Shootout</b><br><sub>Slip past a shot, and it is yours. Then throw them all back.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/waftlane/"><img src="assets/all/food-stall.webp" alt="On a desktop, the cook fills three orders at the Snow Station griddle." width="230"></a><br><b>Waftlane</b><br><sub>Turn it golden, and the smell brings the whole alley.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/water-slide-race/"><img src="assets/all/water-slide-race.webp" alt="On desktop, the rider banks past other racers and lands on a lower slide." width="230"></a><br><b>Lidoleap</b><br><sub>Gather the light. Leap the bends. First into the pool.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/storybook-archer/"><img src="assets/all/arrow-rogue.webp" alt="The archer dodges the Many-Armed and fires across a sea chart on a desktop." width="230"></a><br><b>Storybook Archer</b><br><sub>Run to draw a line of ink. Stop, and it turns to gold.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/slipglow/"><img src="assets/all/maze-slide.webp" alt="A player strings together slides and paints a winding path on desktop." width="230"></a><br><b>Slipglow</b><br><sub>Slide. Paint. Don&#x27;t let the Wash catch you.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/little-idol-agency/"><img src="assets/all/idol-agency.webp" alt="The manager chooses a song and the arena lights up in the crowd’s colors." width="230"></a><br><b>Little Idol Agency</b><br><sub>Three strangers knock. You have five years.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/planets-go-boom/"><img src="assets/all/planet-breaker.webp" alt="The player drops rods onto the planet and drills into the crust with the Core Lance." width="230"></a><br><b>Planets Go Boom</b><br><sub>Every world has a light inside. Let it out.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/phosfora/"><img src="assets/all/falling-triples.webp" alt="The player turns and drops the falling labels to clear rows in a draught." width="230"></a><br><b>Phosfora</b><br><sub>Line up three. The fire does the rest.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/roofstrung/"><img src="assets/all/side-run.webp" alt="On a desktop, the runner double-jumps between rooftops to collect fruit and catch the wind." width="230"></a><br><b>Roof&shy;strung</b><br><sub>The rain is coming. Bring in the fruit!</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/stop-bugs-with-mazes/"><img src="assets/all/maze-towers.webp" alt="A player calls a wave early and strengthens the defenses against a swarm." width="230"></a><br><b>Stop Bugs with Mazes</b><br><sub>Solder a maze. Hold back eighty waves.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/sunlight-card-duel/"><img src="assets/all/card-duel.webp" alt="On a desktop, a player moves the light and sends creatures to strike across the table." width="230"></a><br><b>Sunlight Card Duel</b><br><sub>The sun moves along the table. Whatever it touches wakes up.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/nightpost/"><img src="assets/all/free-kick-duel.webp" alt="On a desktop, the player curls a shot into the two-point corner and then catches the next kick." width="230"></a><br><b>Nightpost</b><br><sub>Bend it round the wall. Then save the next one.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/last-villain-standing/"><img src="assets/all/last-one-standing.webp" alt="A player aims across the island and takes on nearby villains on a desktop." width="230"></a><br><b>Last Villain Standing</b><br><sub>Twenty villains. One rowboat.</sub></td><td width="33%" align="center" valign="top"><a href="https://github.com/leafen-apps/leafen-homestretch"><img src="assets/all/solitaire.webp" alt="Homestretch Solitaire" width="230"></a><br><b>Home&shy;stretch Solitaire</b><br><sub>Every deal can be won.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/pebble-empire/"><img src="assets/all/tiny-empire.webp" alt="Two units attack neighbouring enemies in turn after the player checks the damage for each strike." width="230"></a><br><b>Pebble Empire</b><br><sub>Set a stone. The land is yours.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/build-drive/"><img src="assets/all/build-a-ride.webp" alt="On a desktop, two timed bursts of fireworks propel the cart across the snow." width="230"></a><br><b>Build, Drive, Fall Apart</b><br><sub>The manual is wrong. Build it anyway.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/wallflood/"><img src="assets/all/cannon-crowd.webp" alt="The cannon sends a stream of paint through a fivefold gate on wall 18 at night." width="230"></a><br><b>Wallflood</b><br><sub>Shoot a stream of paint up a white wall.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/crayonwick/"><img src="assets/all/color-by-number.webp" alt="The player colors numbered spaces with a succession of crayons at a wide drawing table." width="230"></a><br><b>Wax&shy;wander</b><br><sub>Color by number, with crayons that melt.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/tiptoe-magpie/"><img src="assets/all/sky-hop.webp" alt="The magpie hops up a dragon’s back above the lanterns of Goblin Market." width="230"></a><br><b>Tiptoe Magpie</b><br><sub>Hop on tiptoe. Fly for a moment.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/outbreak-map/"><img src="assets/all/outbreak-map.webp" alt="Hold Turn the night and watch the red wave sweep across the globe." width="230"></a><br><b>Scarlet Meridian</b><br><sub>One red pin. One quiet world.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/twinsheet/"><img src="assets/all/two-pictures.webp" alt="The player spots mismatched details on two illustrated pages." width="230"></a><br><b>Inkwrong</b><br><sub>Two sheets came off the press. They should match.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/little-roasting-cafe/"><img src="assets/all/cafe-corner.webp" alt="On a desktop, the barista roasts a batch of beans and prepares a guest’s order at the counter." width="230"></a><br><b>Little Roasting Cafe</b><br><sub>When a bean goes pop, take it off the fire.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/saltlark/"><img src="assets/all/sky-gunner.webp" alt="A player targets weeds across the valley to protect the people running for the glasshouse." width="230"></a><br><b>Airship Weed Defense</b><br><sub>Salt from the sky for the weeds that walk.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/thripwell/"><img src="assets/all/heap-triples.webp" alt="Each triple leaves the tray and turns over the heap to reveal more objects." width="230"></a><br><b>Thripwell</b><br><sub>Dig through the heap. Pack it in threes.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/lowlamp/"><img src="assets/all/pool.webp" alt="The cue ball strikes the rack and scatters the balls across the green felt." width="230"></a><br><b>Lowlamp</b><br><sub>Pot the ball. Stop in the light. Earn a second chance.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/manor-clues/"><img src="assets/all/scene-search.webp" alt="A lantern follows the mouse across the observatory as the player finds five hidden objects." width="230"></a><br><b>Manor Clues</b><br><sub>Search the rooms. Hear what five people say. Work out who was there.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/asterwend/"><img src="assets/all/one-stroke.webp" alt="The player connects hexagons to reveal part of a constellation without retracing the line." width="230"></a><br><b>Aster&shy;wend</b><br><sub>One silver thread. Every cell. A sky full of pictures.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/herd-hop/"><img src="assets/all/herd-hop.webp" alt="The rider steers through the herd and jumps to a fresh mount." width="230"></a><br><b>Manyhoof</b><br><sub>Leap from back to back. Bring the herd to water.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/red-lid-mahjong/"><img src="assets/all/riichi-mahjong.webp" alt="On a desktop, the player turns a discard sideways to declare riichi and waits for a winning tile." width="230"></a><br><b>Red Lid Mahjong</b><br><sub>Read the discards. Push, fold, or put it under the lid.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/vermilane/"><img src="assets/all/shift-race.webp" alt="A perfectly timed shift and a burst of flame send the car down the rain-soaked boulevard." width="230"></a><br><b>Vermilane</b><br><sub>Shift on the stripe. Grow the flame. Let it out once.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/nine-doorsteps/"><img src="assets/all/unpack-boxes.webp" alt="A player unpacks a box and finds a place for each item in a new home." width="230"></a><br><b>Nine Doorsteps</b><br><sub>Open a box. Find a place for everything.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/scrawlight/"><img src="assets/all/long-snake-arena.webp" alt="The player guides a glowing snake through the arena to collect light." width="230"></a><br><b>Scrawlight</b><br><sub>Draw the night with light.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/lanternpane/"><img src="assets/all/screw-out.webp" alt="Matching screws fly into lanterns as the player takes apart a stained glass window." width="230"></a><br><b>Lantern&shy;pane</b><br><sub>Take out the screws. Light the town.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/city-drive/"><img src="assets/all/city-drive.webp" alt="On a desktop, the driver signals left and steers through a neon intersection on the way to the parking bay." width="230"></a><br><b>Safe Night Drive</b><br><sub>Keep the rules. Light the road.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/clerk-to-minister/"><img src="assets/all/clerk-to-minister.webp" alt="On desktop, the judge chooses to brace a failing wall and seals the decision as the crowd celebrates." width="230"></a><br><b>Village Judge to Minister</b><br><sub>Hear people out. Seat the right two. Rise.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/push-it-badger/"><img src="assets/all/sokoban.webp" alt="The player guides the badger around crates and pushes one into the water at Canal Wharf." width="230"></a><br><b>Push It, Badger!</b><br><sub>Push every crate home.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/trestlewing/"><img src="assets/all/truss-bridge.webp" alt="Cars and a van test a two-level city bridge as its braces change color under load." width="230"></a><br><b>Trestle&shy;wing</b><br><sub>Draw a bridge. See if it holds.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/join-cities-by-rail/"><img src="assets/all/rail-routes.webp" alt="On a desktop, a new line reaches the fair and links Drachen to Lautenegg through the mountains." width="230"></a><br><b>Join Cities by Rail</b><br><sub>Sew a railway across an old leather map.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/shadowlet/"><img src="assets/all/tennis-court.webp" alt="The player alternates crosscourt shots during a rally in the daily match." width="230"></a><br><b>Shadowlet</b><br><sub>Tennis where the shadows tell you when.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/hunt-loot-wear/"><img src="assets/all/auto-hunter.webp" alt="The player compares loot and chooses what to keep while the hunter fights in the hills on a desktop." width="230"></a><br><b>Hunt, Loot, Wear</b><br><sub>The hunting happens by itself. What to wear is up to you.</sub></td><td width="33%" align="center" valign="top"><a href="https://github.com/leafen-apps/leafen-omok"><img src="assets/all/omok.webp" alt="Omok" width="230"></a><br><b>Omok</b><br><sub>Five in a row, with a friend by a link.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/wickhalt/"><img src="assets/all/porch-guard.webp" alt="The keeper switches guns and fires at approaching guests in the snow." width="230"></a><br><b>Wickhalt</b><br><sub>Keep the lamp lit. Hold the door. Call the night express.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/wooden-board-party/"><img src="assets/all/board-party.webp" alt="A player spins a painted top and moves around the village board with five rivals on a desktop." width="230"></a><br><b>Wooden Board Party</b><br><sub>Knock the rings out from under your friends.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/tiptoe-atlas/"><img src="assets/all/step-by-turn.webp" alt="The messenger retraces a path to slip past a patrolling guard." width="230"></a><br><b>Tiptoe Atlas</b><br><sub>You take a step. So does everyone else.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/corkglow/"><img src="assets/all/peg-bounce.webp" alt="The player lines up a shot and lights the pins on the theater poster." width="230"></a><br><b>Corkglow</b><br><sub>One marble. One red thread. A picture comes back.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/stillhoof/"><img src="assets/all/horse-archery.webp" alt="The player tracks a rival with the mouse and releases arrows over the lake on a desktop." width="230"></a><br><b>Stillhoof</b><br><sub>Ride. Draw. Wait for the still moment.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/tangleback/"><img src="assets/all/color-shedding.webp" alt="A player clicks a green plus two and answers the returning tangle by lamplight." width="230"></a><br><b>Tangle&shy;back</b><br><sub>They throw a tangle. You throw it back.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/bowling-lane/"><img src="assets/all/bowling-lane.webp" alt="A mouse drag sends the ball straight through the pins for a strike." width="230"></a><br><b>Tenlit</b><br><sub>Roll over the light. Light up the sign.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/wadlark/"><img src="assets/all/cannon-topple.webp" alt="Paper cannon shots bring down a bear made of boxes." width="230"></a><br><b>Wadlark</b><br><sub>Crumple the news. Bring the tower down.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/mix-this-color/"><img src="assets/all/paint-mixing.webp" alt="On desktop, the player stirs three paints together and brushes the new colour onto a picture." width="230"></a><br><b>Can You Mix This Color?</b><br><sub>Squeeze it. Stir it. Is that the colour?</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/twillway/"><img src="assets/all/land-dice.webp" alt="On a desktop, the hare rolls an eight and buys Glass Row on the lantern board." width="230"></a><br><b>Twillway</b><br><sub>Walk the hem. Buy the places. Tie the knot.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/split-oak/"><img src="assets/all/knife-wheel.webp" alt="Mouse clicks time each throw to crack the wood in the night forge." width="230"></a><br><b>Toss Knives, Split Oak</b><br><sub>Drive blades into turning oak, and split it.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/bluff-table/"><img src="assets/all/bluff-table.webp" alt="The player selects three keys and claims they are candles as the other players watch." width="230"></a><br><b>Fibstool</b><br><sub>Lie with a straight face, or lose a leg of your chair.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/wafer-coaster-park/"><img src="assets/all/coaster-park.webp" alt="On a desktop, the player guides a coaster down a slope and extends the return track at dusk." width="230"></a><br><b>Wafer Coaster Park</b><br><sub>Lay a piece. Ride it at once.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/blob-eat/"><img src="assets/all/blob-eat.webp" alt="The player steers a marbled drop through the moat to swallow a string of smaller drops." width="230"></a><br><b>Inkswell</b><br><sub>Swallow. Split. Swell.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/tasselby/"><img src="assets/all/bingo-hall.webp" alt="Watch the draw and line up matching pompoms for bingo." width="230"></a><br><b>Tasselby</b><br><sub>Bingo you can move.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/pinfelt/"><img src="assets/all/mini-golf.webp" alt="A player lines up two putts on a winding felt course on desktop." width="230"></a><br><b>Pinfelt</b><br><sub>Pull back, let go, bank it in.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/send-troops/"><img src="assets/all/troop-send.webp" alt="Three columns converge on a rival territory on the phoenix map." width="230"></a><br><b>Send Troops, Take Land</b><br><sub>Send everyone. Mind what you leave empty.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/bentoddle/"><img src="assets/all/idle-diner.webp" alt="A player upgrades the food stalls as rice rabbits queue for lunch on desktop." width="230"></a><br><b>Bentoddle</b><br><sub>A tiny diner in a lunchbox. It cooks by itself. You clear the jams.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/folding-stairs/"><img src="assets/all/stair-climb.webp" alt="The climber keeps a steady beat and opens the fan for a boost up the stairs." width="230"></a><br><b>Hurry! Stairs Are Folding</b><br><sub>Two buttons. One steady beat.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/hushvalve/"><img src="assets/all/steam-or-empty.webp" alt="On a desktop, the player drags the brass lever and puts out one of Odile’s lamps." width="230"></a><br><b>Hushvalve</b><br><sub>Read the drum. Pull the lever. Keep your lamps lit.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/smudgewick/"><img src="assets/all/draw-and-guess.webp" alt="A player spells whale while the sketch takes shape on the desk." width="230"></a><br><b>Smudge&shy;wick</b><br><sub>Say what it is before the crayon runs out.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/ramshackler/"><img src="assets/all/ram-giant.webp" alt="A wrecking crane flies off the ramp into the crane giant on the docks." width="230"></a><br><b>Ram&shy;shackler</b><br><sub>Race down the ramp. Ram the giant. Watch it come down.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/tabbury/"><img src="assets/all/color-exit.webp" alt="A player clears a path through a crowded harbour board on desktop." width="230"></a><br><b>Tabbury</b><br><sub>Slide the pieces out. Stand the town up.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/horde-blade/"><img src="assets/all/horde-blade.webp" alt="The player steers the general past shields and sweeps through a column of soldiers." width="230"></a><br><b>Swathe&shy;stone</b><br><sub>One blade. A whole army of ink.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/carton-tower-shops/"><img src="assets/all/tower-shops.webp" alt="On a desktop, the player lets the cup glide to a stop at a passenger’s floor." width="230"></a><br><b>Carton Tower Shops</b><br><sub>Stack milk cartons. Please the neighbors. Hear the tower sing.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/blotwater/"><img src="assets/all/battleship.webp" alt="On a desktop, a line of hits sends a ship under on the night chart beside the defending fleet." width="230"></a><br><b>Blotwater</b><br><sub>Hunt a hidden fleet. Every miss leaves a clue.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/color-gate-climb/"><img src="assets/all/color-gate.webp" alt="Clicks guide the light down through matching panes of glass on a desktop." width="230"></a><br><b>Color Gate Climb</b><br><sub>One tap, one light, a well of cut glass.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/pennacre/"><img src="assets/all/one-each-grid.webp" alt="The player plants a flag in each country of a seven-by-seven valley map." width="230"></a><br><b>Pennacre</b><br><sub>Set one flag. Watch a country fill with colour.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/sky-roll/"><img src="assets/all/sky-roll.webp" alt="A cannon launches the ball toward a round landing platform above the city." width="230"></a><br><b>Brinkway</b><br><sub>A heavy ball, a narrow road, and nothing but sky below.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/tiedwell/"><img src="assets/all/merge-orders.webp" alt="A player combines two pairs of items and hands a finished order to a neighbour." width="230"></a><br><b>Twinebury</b><br><sub>Join things on the counter, and hand them over.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/disc-soccer/"><img src="assets/all/disc-soccer.webp" alt="A blue pan sends the bead across the curved pitch and into the other well." width="230"></a><br><b>Paint Disc Soccer</b><br><sub>Flick the pans. Sink the bead. Keep the painting.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/dribble-goal/"><img src="assets/all/dribble-goal.webp" alt="A player dodges tackles on an evening pitch and shoots past the keeper." width="230"></a><br><b>Scuffmeg</b><br><sub>Turn late. Let them slide.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/knucklebell/"><img src="assets/all/yacht.webp" alt="A pair of fives becomes four of a kind after two more rolls." width="230"></a><br><b>Knuckle&shy;bell</b><br><sub>Five dice, and a bell for the brave.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/push-the-labels/"><img src="assets/all/push-the-rules.webp" alt="The beetle pushes a GOAL label through a gap in the thorn hedge." width="230"></a><br><b>Push the Labels</b><br><sub>Push the words. The rules change.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/bellfurrow/"><img src="assets/all/harvest-town.webp" alt="On desktop, the farmer gathers pumpkins and wheat, plants lettuce and rings the bell." width="230"></a><br><b>Bellfurrow</b><br><sub>Nothing ripens until you ring the bell.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/build-a-monster-road/"><img src="assets/all/ring-road.webp" alt="A player lays a wheat field and a palisade along the monster road." width="230"></a><br><b>Build a Monster Road</b><br><sub>Walk the sundial. Wake the land. Turn back in time.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/meadowhem/"><img src="assets/all/tri-peaks.webp" alt="The player builds a run of cards as embroidery appears underneath." width="230"></a><br><b>Meadow&shy;hem</b><br><sub>Take a card one up or one down. Sew a meadow back into its cloth.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/glintjar/"><img src="assets/all/craft-studio.webp" alt="A roller spreads coral paint below a teal stripe, then gold glitter covers the seam." width="230"></a><br><b>Glintjar</b><br><sub>Wet, tacky, dry. Catch the moment.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/saddlestitch/"><img src="assets/all/spades-partners.webp" alt="On desktop, the player takes a trick as the partnership’s stitches fill in." width="230"></a><br><b>Saddle&shy;stitch</b><br><sub>Say how many tricks you&#x27;ll take. Then take just that many.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/haltlight/"><img src="assets/all/stop-go-run.webp" alt="A player releases and presses again to slip past moving street barriers." width="230"></a><br><b>Haltlight</b><br><sub>Hold to run. Let go to stop.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://github.com/leafen-apps/leafen-sudoku"><img src="assets/all/sudoku.webp" alt="Sudoku Haru" width="230"></a><br><b>Sudoku Haru</b><br><sub>One new puzzle a day, the same for everyone.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/box-this-lap/"><img src="assets/all/pit-wall.webp" alt="The player selects soft tires and watches the pit crew change all four wheels at Halden." width="230"></a><br><b>Pit Stop Strategy</b><br><sub>Two cars. One call: this lap, or the next.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/dimity-row/"><img src="assets/all/shelf-triples.webp" alt="The player sorts goods into five matching triples across a wide cabinet." width="230"></a><br><b>Dimity Row</b><br><sub>Three alike, wrapped and gone. One more lamp lit.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/madderwind/"><img src="assets/all/target-archery.webp" alt="An arrow hits the center of the target in the moonlight." width="230"></a><br><b>Madder&shy;wind</b><br><sub>Read the wind. Let go in the hush.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/push-pull-magnets/"><img src="assets/all/foresight-grid.webp" alt="The player aims magnetic tools to knock enemies away from the houses in the daily puzzle." width="230"></a><br><b>Push Pull Magnets</b><br><sub>You see every blow before it falls. Turn a pole, and it lands on them instead.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/game-studio-on-my-desk/"><img src="assets/all/game-studio.webp" alt="On a desktop, the player combines the team’s flames to speed up work on a new game." width="230"></a><br><b>Game Studio on My Desk</b><br><sub>Pencils, paperclips and one good idea.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/flarestep/"><img src="assets/all/bridge-build-race.webp" alt="A runner races up the steps and collects another stack of bricks on desktop." width="230"></a><br><b>Flarestep</b><br><sub>Carry a tower. Lay it as you climb.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/inkmonth/"><img src="assets/all/number-chain.webp" alt="A player links neighboring tiles on the night calendar to combine them into larger numbers." width="230"></a><br><b>Inkmonth</b><br><sub>Link the numbers. Tear off the page.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/tile-country/"><img src="assets/all/tile-country.webp" alt="A player completes a long trail and shares the points with a rival." width="230"></a><br><b>Weftland</b><br><sub>Weave a country, patch by patch.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/wedgerise/"><img src="assets/all/triple-jump-climb.webp" alt="On a desktop, timed clicks launch the climber past obstacles and up the tower." width="230"></a><br><b>Wedgerise</b><br><sub>Two jumps to climb. Save the third.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/ladlemarch/"><img src="assets/all/lane-push.webp" alt="The player casts reinforcements and fires the cannon as wooden spoons march across the kitchen." width="230"></a><br><b>Ladle&shy;march</b><br><sub>Pour the soldiers. Push the lane. Melt what falls into more.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/totterhorn/"><img src="assets/all/pole-climb.webp" alt="The hook catches the edges of lost objects as the tumbler climbs by night." width="230"></a><br><b>Totterhorn</b><br><sub>One pole. One mountain of lost things.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/clapperclimb/"><img src="assets/all/charge-jump.webp" alt="On desktop, the clapper bounds up the tower beside a map of the climb." width="230"></a><br><b>Clapper&shy;climb</b><br><sub>Hold. Let go. Try not to think about the way down.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/powderpaw/"><img src="assets/all/cat-yard.webp" alt="Photograph the cats as they settle into the courtyard." width="230"></a><br><b>Powder&shy;paw</b><br><sub>Set out a box. Shut the door. See who is in it.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/cracklestick/"><img src="assets/all/snack-show.webp" alt="The player traces a path around the fruit to build a sugar shell." width="230"></a><br><b>Crackle&shy;stick</b><br><sub>Dip it. Shape the glass. Crack it all in one bite.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/changed-corridor/"><img src="assets/all/odd-corridor.webp" alt="The usher photographs the dressing rooms and checks the picture against the corridor." width="230"></a><br><b>The Changed Corridor</b><br><sub>If anything has changed, turn back.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/brick-digger/"><img src="assets/all/brick-digger.webp" alt="On a desktop, the digger traps a penny king and tunnels down a stack of coins." width="230"></a><br><b>Penny&shy;delve</b><br><sub>Dig the floor. Drop the kings. Climb out.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/knockwood/"><img src="assets/all/domino.webp" alt="On a desktop, two plays on the four arms of a Fives game earn fifteen points each." width="230"></a><br><b>Knock&shy;wood</b><br><sub>Read what they lack. Shut the ends. Make them knock.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/scope-watch/"><img src="assets/all/scope-watch.webp" alt="On a desktop, the player steadies the scope and stops a clockwork doll at the station." width="230"></a><br><b>Tickshade</b><br><sub>Watch the shadows. Stop the clockwork.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/duskwash/"><img src="assets/all/hill-glide.webp" alt="The player dives and glides over a wide stretch of watercolor hills." width="230"></a><br><b>Duskwash</b><br><sub>Glide the hills. Outrun the evening.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/stampwend/"><img src="assets/all/two-bend-pairs.webp" alt="On a desktop, eight pairs of stamps leave the sheet as the player traces paths between them." width="230"></a><br><b>Stamp&shy;wend</b><br><sub>Link two alike. Turn twice at most. Keep the ink wet.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/chalkboard-coach/"><img src="assets/all/soccer-coach.webp" alt="On a desktop, the coach links two players with chalk and watches the attack unfold." width="230"></a><br><b>Chalk&shy;board Soccer Coach</b><br><sub>Draw the line. They run it. Until the other side reads it.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/three-banners/"><img src="assets/all/three-rounds.webp" alt="On a desktop, the player sends another card into battle and the opponent answers." width="230"></a><br><b>Three Banners Card Battle</b><br><sub>Know when to fall back. Bring someone home.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/birchbreak/"><img src="assets/all/carrom-flick.webp" alt="A player lines up a break and sinks a light disc on the ferry board." width="230"></a><br><b>Birch&shy;break</b><br><sub>Flick the discs. Find the white hole.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/juddermoor/"><img src="assets/all/bumpy-drive.webp" alt="The jalopy earns consecutive landing bonuses as it bounds across the moor." width="230"></a><br><b>Judder&shy;moor</b><br><sub>Two pedals. One very bumpy moor.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/thawknot/"><img src="assets/all/freeze-tag.webp" alt="A player races between snowy stalls as teammates freeze on desktop." width="230"></a><br><b>Snow Village Freeze Tag</b><br><sub>Call ice at the last moment. Set your friends free.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/blotsom/"><img src="assets/all/draw-ball.webp" alt="A long bent line falls between platforms as the player draws more strokes on desktop." width="230"></a><br><b>Scraw&shy;loom</b><br><sub>Draw a line. Let them meet.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/binsworth/"><img src="assets/all/paper-bin.webp" alt="The player drags and releases a paper plane into the wind in the meeting room." width="230"></a><br><b>Binsworth</b><br><sub>Read the fan. Flick. Watch it bend.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/blotwick/"><img src="assets/all/wobbly-span.webp" alt="A player drags ink drops out over the gap to build a bridge." width="230"></a><br><b>Nibward</b><br><sub>Tie the drops. Feel it sway. Reach the pen.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/posternine/"><img src="assets/all/next-lock.webp" alt="The player lays a letter over a card, turns the picture wheels and breaks the wax seal." width="230"></a><br><b>Posternine</b><br><sub>Ninety rooms, each sealed in an old letter.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/cogpenny/"><img src="assets/all/shop-snowball.webp" alt="On a desktop, the player opens new shops in succession and watches the copper gears turn together." width="230"></a><br><b>Cogpenny</b><br><sub>Ten odd shops. One long gear.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/fibweave/"><img src="assets/all/word-liar.webp" alt="The player adds a clue about a frying pan and compares the woven answers." width="230"></a><br><b>Fibweave</b><br><sub>One of you doesn&#x27;t know the word.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/velverne/"><img src="assets/all/satchel-duel.webp" alt="A mouse drag fits the tools together before the two cases duel." width="230"></a><br><b>Velverne</b><br><sub>Pack the case. Open it. Watch it win the ground.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/smudgemoon/"><img src="assets/all/balloon-guard.webp" alt="The mouse steers the moon between swinging bells in a thunderstorm." width="230"></a><br><b>Smudge&shy;moon</b><br><sub>You are the moon. Keep the balloon safe.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/reckonight/"><img src="assets/all/step-program.webp" alt="A runner follows the highlighted cards to sort frost warnings on desktop." width="230"></a><br><b>Recko&shy;night</b><br><sub>Lay a deck of cards. Send a paper runner. Light a town.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/after-you-arrow/"><img src="assets/all/arrows-out.webp" alt="A player clicks through the final sheet of Book 1 on dark paper." width="230"></a><br><b>After You, Arrow!</b><br><sub>Pull one arrow. Watch a whole run follow.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/lanelace/"><img src="assets/all/traffic-weave.webp" alt="The driver threads a gap in traffic as the braid grows behind the car." width="230"></a><br><b>Lanelace</b><br><sub>Slip past. Left, then right. Weave the light.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/chain-machine/"><img src="assets/all/chain-machine.webp" alt="Drop a pumpkin into the machine to make the heron bow and the butler faint." width="230"></a><br><b>Far From Obvious</b><br><sub>Draw the missing part. Turn the crank.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/rewind-sketchbook/"><img src="assets/all/rewind-puzzle.webp" alt="A drawing left behind on the switch holds the gate open as she runs to the swallow." width="230"></a><br><b>Rewind Sketch&shy;book</b><br><sub>Rub out the jump that failed. Its smudge is your bridge.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/muralong/"><img src="assets/all/long-hit.webp" alt="The player sends the ball flying over the rooftops on the second hit." width="230"></a><br><b>Muralong</b><br><sub>One ball. One long wall. Ten hits.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/tallowick/"><img src="assets/all/pick-defense.webp" alt="Flames sweep across the hill as the Straw King approaches the wall on desktop." width="230"></a><br><b>Tallowick</b><br><sub>Light one candle of three. The two you pass over come back thicker.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/vellumbra/"><img src="assets/all/push-the-ground.webp" alt="The pangolin rides a wave in the ground and collects blue lights among the windmills." width="230"></a><br><b>Vellumbra</b><br><sub>Push the ground. The little one rolls.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/needlewend/"><img src="assets/all/stage-melds.webp" alt="A player selects a card from the hand and plays it as the other players take turns." width="230"></a><br><b>Needle&shy;wend</b><br><sub>Collect the threads. Sew the whole pattern at once.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/bogswell/"><img src="assets/all/swarm-float.webp" alt="The player holds and releases the mouse to steer the frogs past rolling stones toward glowing bubbles." width="230"></a><br><b>Bogswell</b><br><sub>Hold to rise. Let go to sink. Lose nearly everyone.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/tidy-drawers/"><img src="assets/all/tidy-drawers.webp" alt="The pointer sweeps across the fogged window and uncovers the scene behind it." width="230"></a><br><b>Hush&shy;drawer</b><br><sub>Open a drawer. Say nothing. Put it right.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/sortwright/"><img src="assets/all/slide-numbers.webp" alt="Mouse clicks line up the type before the roller inks the completed puzzle." width="230"></a><br><b>Sortwright</b><br><sub>Slide the type. Pull the print.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/night-fog-fishing/"><img src="assets/all/fog-boat.webp" alt="A player reels in a Glint Sprat at night and fits it into the hold on a desktop." width="230"></a><br><b>Night Fog Fishing</b><br><sub>Fish at dusk. Mind the empty cells.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/dig-and-defend/"><img src="assets/all/dig-and-defend.webp" alt="The house fires at a wave of sea creatures approaching from both sides." width="230"></a><br><b>Dig and Defend</b><br><sub>Dig deep. Be home when the bell rings.</sub></td></tr>
+<tr><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/plumbdeep/"><img src="assets/all/deep-digger.webp" alt="Steer the drill sideways to carve a second shaft and collect ore." width="230"></a><br><b>Plumb&shy;deep</b><br><sub>Dig down. Haul it home. Go deeper.</sub></td><td width="33%" align="center" valign="top"><a href="https://leafen.org/play/marlwisp/"><img src="assets/all/fragile-life.webp" alt="On a desktop, the player cracks the stone with a hammer and feeds the wisp as it grows." width="230"></a><br><b>Marlwisp</b><br><sub>It is very delicate. It does not seem to mind.</sub></td></tr>
 </table>
-<!-- apps:end -->
+
+## Questions
+
+<details>
+<summary>How is it tested?</summary>
+
+Before every release, data folders made by earlier versions are opened with the new one, and the desktop apps rehearse the update from the release before. AI agents each play one person in a made-up town or company and work in Leafen for a simulated week, and we read everything they ran into: [thirty agents ran a town on Leafen](https://leafen.org/docs/blog/30-ai-agents-ran-a-town-on-leafen). My own company works in it every day, with its real data.
+
+</details>
+
+<details>
+<summary>When do the phone apps come?</summary>
+
+No date yet. Until then a phone uses Leafen in its browser, where any app can go on the home screen.
+
+</details>
+
+<details>
+<summary>Does the built-in Tailscale clash with a Tailscale I already run?</summary>
+
+No. Leafen runs a Tailscale device of its own inside the program, beside any Tailscale app on the same computer, and it shows up as one more device in your tailnet, with its own address ([Tailscale](https://github.com/leafen-org/leafen/blob/main/docs/self-hosting.md#tailscale)).
+
+</details>
+
+<details>
+<summary>What is the difference between an app and a page plugin?</summary>
+
+An app has an icon on the start screen, a page and data of its own. A page plugin lives inside the pages and keeps its data in them. New ones are made as apps ([Make an app](https://github.com/leafen-org/leafen/blob/main/docs/platform-apps.md), [Page plugins](https://github.com/leafen-org/leafen/blob/main/docs/apps.md)).
+
+</details>
+
+<details>
+<summary>What does the commercial license lock?</summary>
+
+Nothing. Every feature is in every Leafen, free. It is only for a company that wants terms other than the AGPL's.
+
+</details>
+
+<details>
+<summary>Could Leafen's license close later?</summary>
+
+Every version already released stays AGPL-3.0 for good, and anyone can fork it. Contributions come in under the [CLA](https://github.com/leafen-org/leafen/blob/main/CLA.md), which lets Leafen relicense them only under OSI-approved open source licenses, besides a commercial license given in a contract and app store terms for its store editions.
+
+</details>
+
+<details>
+<summary>I run a hosting company. Can I offer Leafen?</summary>
+
+Yes, you're welcome to. Leafen runs no hosting of its own and asks hosts for nothing, now or later. If you want to keep your changes private or use the name, write to hello@leafen.org.
+
+</details>
+
+## License
+
+Every app you can install is open source, each under its own license: the list takes no others. Pages, Messenger, Drive and Office are [AGPL-3.0-only](https://github.com/leafen-org/leafen/blob/main/LICENSE).
+
+<sub>Notion is a trademark of Notion Labs, Inc., Slack a trademark of Salesforce, Inc., Google Docs and Google Drive trademarks of Google LLC, and Word, Excel and PowerPoint trademarks of Microsoft Corporation. Leafen is an independent open source project with no affiliation with, sponsorship by or endorsement from any of them.</sub>
