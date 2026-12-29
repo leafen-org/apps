@@ -12,6 +12,10 @@ in [Adding an app](CONTRIBUTING.md).
 <td><b><a href="https://github.com/leafen-org/leafen-files">File Collection</a></b><br>Every file you put in pages, images too, in one place: tag them, and put a view of them on any page.</td>
 </tr>
 <tr>
+<td width="75"><img src="icons/app.leafen.web-alerts.svg" alt="" width="48" height="48" align="absmiddle"></td>
+<td><b><a href="https://github.com/leafen-apps/leafen-web-alerts">Leafen Web Alerts</a></b><br>Tells your team what changed on the web pages you watch, and which posts are new. Paste an address, and the app looks at it again and again and shows what is different, word by word.</td>
+</tr>
+<tr>
 <td width="75"><img src="icons/app.leafen.team-quiz.svg" alt="" width="48" height="48" align="absmiddle"></td>
 <td><b><a href="https://github.com/leafen-org/leafen-team-quiz">Team Quiz</a></b><br>Live quizzes for a team: everyone answers on their own screen, guests too.</td>
 </tr>
