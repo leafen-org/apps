@@ -34,6 +34,8 @@
     "keyFingerprint": "4eb1bf49a024360557ce198805d3eeaffa43452a4e0b35f0eed559b17a0f8556", "category": "personal", "tag": "v0.10.1" },
   { "id": "app.leafen.tiptoe-magpie", "kind": "service-app", "repo": "leafen-apps/leafen-tiptoe-magpie",
     "keyFingerprint": "4eb1bf49a024360557ce198805d3eeaffa43452a4e0b35f0eed559b17a0f8556", "category": "games", "minLeafen": "0.10.3", "tag": "v1.0.1" },
+  { "id": "app.leafen.web-alerts", "kind": "service-app", "repo": "leafen-apps/leafen-web-alerts",
+    "keyFingerprint": "4eb1bf49a024360557ce198805d3eeaffa43452a4e0b35f0eed559b17a0f8556", "category": "work", "minLeafen": "1.0.0", "tag": "v1.0.0" },
   { "id": "app.leafen.webdav", "kind": "page-plugin", "repo": "leafen-org/leafen",
     "keyFingerprint": "4eb1bf49a024360557ce198805d3eeaffa43452a4e0b35f0eed559b17a0f8556", "category": "work", "tag": "v0.10.1" }
 ]
